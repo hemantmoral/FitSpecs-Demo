@@ -301,7 +301,8 @@ export default function WorkspacePage() {
       });
       if (!response.ok) throw new Error(await readApiError(response, "Could not create technician invitation."));
       const result = await response.json() as { invitation_token: string };
-      setInviteLink(`${window.location.origin}/workspace/join#token=${encodeURIComponent(result.invitation_token)}`);
+      const basePath = window.location.pathname.replace(/\/workspace\/?$/, "");
+      setInviteLink(`${window.location.origin}${basePath}/workspace/join/#token=${encodeURIComponent(result.invitation_token)}`);
       setInviteEmail("");
       setCopiedInvite(false);
       setMessage("Invitation created. Share the one-time link with the invited email address.");

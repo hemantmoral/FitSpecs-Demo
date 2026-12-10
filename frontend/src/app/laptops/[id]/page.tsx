@@ -1,102 +1,21 @@
 import WorkspaceLaptopActions from "@/components/WorkspaceLaptopActions";
 import Link from "next/link";
+import { sampleLaptopRecords } from "@/lib/sample-laptops";
 
-type LaptopDetail = {
-  laptop: {
-    id: number;
-    model_id?: number;
-    brand: string;
-    family_name: string;
-    model_name: string;
-    machine_type: string | null;
-    product_number: string | null;
-    region?: string | null;
-    release_year: number | null;
-    configuration_label?: string | null;
-    configuration_notes: string | null;
-  };
-  hardware_slots: Array<{
-    id: number;
-    component_category: string;
-    slot_type: string | null;
-    interface: string | null;
-    physical_dimensions: string | null;
-    capacity_limit: string | null;
-    notes: string | null;
-  }>;
-  hardware_specs: Array<{
-    id: number;
-    component_category: string;
-    field_name: string;
-    field_value: string | null;
-    unit: string | null;
-    scope: string;
-    notes: string | null;
-    page_number: number | null;
-    supporting_excerpt: string | null;
-    source_title?: string | null;
-    source_url?: string | null;
-    sources?: { title: string; source_url: string } | null;
-  }>;
-  compatibility: Array<{
-    id: number;
-    component_category: string;
-    status: "VERIFIED" | "CONDITIONAL" | "UNSUPPORTED" | "UNKNOWN";
-    conditions: string | null;
-    explanation: string;
-    source_id: number;
-    document_name: string;
-    page_number: number;
-    supporting_excerpt: string;
-    sources?: { publisher: string; title: string; source_url: string } | null;
-  }>;
-  sources: Array<{
-    id: number;
-    publisher: string;
-    title: string;
-    source_url: string;
-    document_type: string | null;
-  }>;
-  repair_evidence?: Array<{
-    component_category: string;
-    original_part_number: string;
-    replacement_part_number: string;
-    report_count: number;
-    successful_reports: number;
-    outcomes: Record<string, number>;
-    latest_report_at: string | null;
-    evidence_limitations: string;
-  }>;
-};
+export function generateStaticParams() {
+  return sampleLaptopRecords.map(({ laptop }) => ({ id: String(laptop.id) }));
+}
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-
-export const instant = false;
-
-export default async function LaptopPage({
-  params,
-  searchParams,
-}: {
+export default async function LaptopPage({ params }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ component?: string }>;
 }) {
   const { id } = await params;
-  const { component } = await searchParams;
-  let data: LaptopDetail | null = null;
-  let apiError = false;
-  try {
-    const response = await fetch(`${API_URL}/api/laptops/${id}`, { cache: "no-store" });
-    if (response.ok) data = await response.json();
-    else if (response.status !== 404) apiError = true;
-  } catch {
-    apiError = true;
-  }
+  const data = sampleLaptopRecords.find((record) => String(record.laptop.id) === id);
 
   if (!data) {
     return (
       <main className="mx-auto max-w-[1180px] px-5 py-24">
-        <h1 className="text-3xl font-bold">{apiError ? "Laptop data is unavailable" : "Laptop not found"}</h1>
-        {apiError && <p className="mt-3 text-sm text-[#728096]">The data service did not respond. Please try again later.</p>}
+        <h1 className="text-3xl font-bold">Laptop not found</h1>
         <Link className="mt-4 inline-block text-sm font-bold text-[#1769d2]" href="/">Return to search</Link>
       </main>
     );
@@ -146,7 +65,7 @@ export default async function LaptopPage({
           </section>
 
           <aside className="space-y-5">
-            <WorkspaceLaptopActions modelVariantId={laptop.id} componentCategory={component} />
+            <WorkspaceLaptopActions modelVariantId={laptop.id} />
             <section className="rounded-2xl border border-[#e5eaf1] bg-white p-6">
               <h2 className="text-lg font-bold">Model identification</h2>
               <dl className="mt-5 space-y-4 text-sm">
@@ -179,12 +98,12 @@ export default async function LaptopPage({
                 Counts below reflect reviewed technician submissions for exact part numbers and this laptop configuration. They are limited observations, not proof of universal compatibility.
               </p>
             </div>
-            <a
+            <Link
               href={`/repair-reports?brand=${encodeURIComponent(laptop.brand)}&family=${encodeURIComponent(laptop.family_name)}&model=${encodeURIComponent(laptop.model_name)}&machine_type=${encodeURIComponent(laptop.machine_type ?? "")}&product_number=${encodeURIComponent(laptop.product_number ?? "")}`}
               className="rounded-lg border border-[#dfe6ef] px-3 py-2 text-sm font-bold text-[#1769d2]"
             >
               Submit an outcome
-            </a>
+            </Link>
           </div>
           {!data.repair_evidence?.length ? (
             <p className="mt-4 rounded-xl bg-[#f7f9fc] p-4 text-sm text-[#728096]">No reviewed repair outcome reports are available for this exact configuration yet.</p>

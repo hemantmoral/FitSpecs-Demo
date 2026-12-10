@@ -46,7 +46,7 @@ export default function WorkspaceLaptopActions({
       await saveResearchHistory({
         event_type: "COMPATIBILITY_REPORT",
         model_variant_id: modelVariantId,
-        component_category: componentCategory ?? null,
+        component_category: componentCategory ?? new URLSearchParams(window.location.search).get("component"),
       });
       setMessage("Compatibility research saved to your workspace.");
     } catch (reason) {

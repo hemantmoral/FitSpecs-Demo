@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { readApiError, workspaceFetch } from "@/lib/workspace";
+import { sampleLaptopRecords } from "@/lib/sample-laptops";
 
 type LaptopResult = {
   id: number;
@@ -41,7 +42,12 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Storage");
   const [results, setResults] = useState<LaptopResult[]>([]);
-  const [popularLaptops, setPopularLaptops] = useState<LaptopResult[]>([]);
+  const popularLaptops = sampleLaptopRecords.map(({ laptop }) => ({
+    id: laptop.id,
+    brand: laptop.brand,
+    model_name: laptop.model_name,
+    machine_type: laptop.machine_type,
+  }));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [brands, setBrands] = useState<Brand[]>([]);
   const [apiError, setApiError] = useState("");
@@ -63,23 +69,13 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    Promise.all([
-      fetch(`${API_URL}/api/brands`),
-      fetch(`${API_URL}/api/laptops?limit=6`),
-    ])
-      .then(async ([brandResponse, laptopResponse]) => {
-        if (!brandResponse.ok || !laptopResponse.ok) {
-          throw new Error("FitSpecs data is temporarily unavailable.");
-        }
-        const [brandRows, laptopPage] = await Promise.all([
-          brandResponse.json() as Promise<Brand[]>,
-          laptopResponse.json() as Promise<{ items: LaptopResult[] }>,
-        ]);
-        setBrands(brandRows);
-        setPopularLaptops(laptopPage.items);
+    fetch(`${API_URL}/api/brands`)
+      .then(async (brandResponse) => {
+        if (!brandResponse.ok) throw new Error("FitSpecs data is temporarily unavailable.");
+        setBrands(await brandResponse.json() as Brand[]);
         setApiError("");
       })
-      .catch(() => setApiError("Could not load laptop data. Check the API connection and try again."));
+      .catch(() => setApiError("Could not load manufacturer data. Check the API connection and try again."));
   }, []);
 
   useEffect(() => {
@@ -146,10 +142,10 @@ export default function Home() {
           <div className="hidden items-center gap-8 text-[14px] font-semibold text-[#53627a] md:flex">
             <a className="nav-link" href="#explore">Explore laptops</a>
             <a className="nav-link" href="#components">Components</a>
-            <a className="nav-link" href="/identify">Identify from photo</a>
-            <a className="nav-link" href="/components/compare">Compare parts</a>
-            <a className="nav-link" href="/repair-reports">Repair reports</a>
-            <a className="nav-link" href="/workspace">Workspace</a>
+            <Link className="nav-link" href="/identify">Identify from photo</Link>
+            <Link className="nav-link" href="/components/compare">Compare parts</Link>
+            <Link className="nav-link" href="/repair-reports">Repair reports</Link>
+            <Link className="nav-link" href="/workspace">Workspace</Link>
             <a className="nav-link" href="#how">How it works</a>
             <a className="nav-link" href="#about">About</a>
           </div>
@@ -170,10 +166,10 @@ export default function Home() {
             <div className="mx-auto flex max-w-[1180px] flex-col gap-4 text-sm font-semibold">
               <a href="#explore" onClick={() => setMobileOpen(false)}>Explore laptops</a>
               <a href="#components" onClick={() => setMobileOpen(false)}>Components</a>
-              <a href="/identify" onClick={() => setMobileOpen(false)}>Identify from photo</a>
-              <a href="/components/compare" onClick={() => setMobileOpen(false)}>Compare parts</a>
-              <a href="/repair-reports" onClick={() => setMobileOpen(false)}>Repair reports</a>
-              <a href="/workspace" onClick={() => setMobileOpen(false)}>Workspace</a>
+              <Link href="/identify" onClick={() => setMobileOpen(false)}>Identify from photo</Link>
+              <Link href="/components/compare" onClick={() => setMobileOpen(false)}>Compare parts</Link>
+              <Link href="/repair-reports" onClick={() => setMobileOpen(false)}>Repair reports</Link>
+              <Link href="/workspace" onClick={() => setMobileOpen(false)}>Workspace</Link>
               <a href="#how" onClick={() => setMobileOpen(false)}>How it works</a>
               <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
             </div>
@@ -214,10 +210,10 @@ export default function Home() {
               {results.length > 0 && query.trim() && (
                 <div className="absolute left-0 right-0 top-[68px] z-30 overflow-hidden rounded-xl border border-[#dde5ef] bg-white shadow-xl">
                   {results.slice(0, 5).map((item) => (
-                    <a key={item.id} href={`/laptops/${item.id}?component=${encodeURIComponent(category)}`} className="block border-b border-[#f0f3f7] px-4 py-3 last:border-0 hover:bg-[#f7faff]">
+                    <Link key={item.id} href={`/laptops/${item.id}?component=${encodeURIComponent(category)}`} className="block border-b border-[#f0f3f7] px-4 py-3 last:border-0 hover:bg-[#f7faff]">
                       <span className="block text-sm font-bold">{item.brand} {item.model_name}</span>
                       {item.machine_type && <span className="mt-0.5 block text-xs text-[#7b8798]">{item.machine_type}</span>}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               )}
@@ -278,7 +274,7 @@ export default function Home() {
             <h2 className="mt-2 text-3xl font-bold tracking-[-0.04em]">Popular laptop models</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {popularLaptops.map((item) => (
-                <a key={item.id} href={`/laptops/${item.id}`} className="group flex items-center gap-5 rounded-2xl border border-[#e5eaf1] bg-white p-5 transition hover:border-[#bdd4f3] hover:shadow-[0_12px_30px_rgba(20,45,80,0.07)]">
+                <Link key={item.id} href={`/laptops/${item.id}`} className="group flex items-center gap-5 rounded-2xl border border-[#e5eaf1] bg-white p-5 transition hover:border-[#bdd4f3] hover:shadow-[0_12px_30px_rgba(20,45,80,0.07)]">
                   <div className="grid h-20 w-24 place-items-center rounded-xl bg-[#edf4fc] text-[#1769d2]">
                     <Laptop size={42} strokeWidth={1.5} />
                   </div>
@@ -288,7 +284,7 @@ export default function Home() {
                     <p className="mt-1 text-sm text-[#7b8798]">{item.machine_type ?? "Configuration not identified"}</p>
                   </div>
                   <ArrowRight className="text-[#a1abba] transition group-hover:translate-x-1 group-hover:text-[#1769d2]" size={18} />
-                </a>
+                </Link>
               ))}
               {popularLaptops.length === 0 && !apiError && (
                 <p className="rounded-2xl border border-[#e5eaf1] bg-white p-5 text-sm text-[#728096]">No public laptop records yet.</p>
