@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { readApiError, setWorkspaceToken } from "@/lib/workspace";
 import { supabaseBrowserClient } from "@/lib/supabase";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 type Invitation = {
   email: string;
@@ -31,6 +31,7 @@ export default function JoinWorkspacePage() {
   useEffect(() => {
     let active = true;
     Promise.resolve().then(async () => {
+      if (!API_URL) throw new Error("Technician invitations require the hosted FitSpecs service.");
       const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
       if (!token) throw new Error("Invitation link is missing its one-time token.");
       const response = await fetch(`${API_URL}/api/workspace/invitations/lookup`, {
@@ -62,6 +63,7 @@ export default function JoinWorkspacePage() {
     setError("");
     setMessage("");
     try {
+      if (!API_URL) throw new Error("Accepting invitations requires the hosted FitSpecs service.");
       if (supabaseBrowserClient) {
         const result = mode === "register"
           ? await supabaseBrowserClient.auth.signUp({

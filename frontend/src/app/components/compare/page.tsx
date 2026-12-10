@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRightLeft, Search, X } from "lucide-react";
 import Link from "next/link";
 import { saveResearchHistory } from "@/lib/workspace";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 type PartNumber = {
   id: number;
@@ -113,6 +113,11 @@ export default function CompareComponentsPage() {
         setError("");
         return;
       }
+      if (!API_URL) {
+        setResults([]);
+        setError("");
+        return;
+      }
       try {
         const response = await fetch(
           `${API_URL}/api/components/search?q=${encodeURIComponent(query)}`,
@@ -141,6 +146,10 @@ export default function CompareComponentsPage() {
   };
 
   const compare = async () => {
+    if (!API_URL) {
+      setError("Live comparison requires the hosted FitSpecs service. This repository has no public demo component records to compare.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -200,6 +209,11 @@ export default function CompareComponentsPage() {
         </div>
 
         <section className="mt-7 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-6">
+          {!API_URL && (
+            <p className="mb-4 rounded-xl border border-[#dce8f7] bg-[#f7fbff] p-4 text-sm leading-6 text-[#66758b]">
+              This demo has no published component records. To enable comparison, it needs at least two published components, each with a name, category, part number, and approved source-cited field values (source title, URL, page, and supporting excerpt). No specifications are inferred here.
+            </p>
+          )}
           <label htmlFor="component-search" className="text-sm font-bold">Find a component by name or part number</label>
           <div className="mt-2 flex h-12 items-center gap-3 rounded-xl border border-[#dfe6ef] px-4 focus-within:border-[#1769d2]">
             <Search size={18} className="shrink-0 text-[#8792a4]" />
@@ -234,7 +248,11 @@ export default function CompareComponentsPage() {
             </div>
           )}
           {query.trim() && !results.length && !error && (
-            <p className="mt-3 rounded-xl bg-[#f7f9fc] p-4 text-sm text-[#728096]">No published component matched that search.</p>
+            <p className="mt-3 rounded-xl bg-[#f7f9fc] p-4 text-sm text-[#728096]">
+              {!API_URL
+                ? "No public component records are bundled with this demo. Add two source-backed published records to enable search and comparison."
+                : "No published component matched that search."}
+            </p>
           )}
 
           <div className="mt-5">
@@ -255,7 +273,7 @@ export default function CompareComponentsPage() {
             )}
             <button
               onClick={compare}
-              disabled={selected.length < 2 || busy}
+              disabled={selected.length < 2 || busy || !API_URL}
               className="mt-4 flex h-10 items-center gap-2 rounded-lg bg-[#1769d2] px-4 text-sm font-bold text-white disabled:opacity-50"
             >
               <ArrowRightLeft size={16} /> {busy ? "Comparing…" : "Compare components"}

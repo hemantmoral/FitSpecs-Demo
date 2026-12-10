@@ -11,8 +11,10 @@ import {
   setWorkspaceToken,
   workspaceFetch,
 } from "@/lib/workspace";
+import { sampleLaptopRecords } from "@/lib/sample-laptops";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+const demoLaptop = sampleLaptopRecords[0].laptop;
 
 type Member = {
   user_id: string;
@@ -109,8 +111,10 @@ export default function WorkspacePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [demoMode, setDemoMode] = useState(false);
 
   const loadDashboard = async (token: string) => {
+    if (!API_URL) throw new Error("Live workspace access requires the hosted FitSpecs service.");
     const response = await fetch(`${API_URL}/api/workspace/dashboard`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
@@ -128,6 +132,17 @@ export default function WorkspacePage() {
     if (!token) {
       Promise.resolve().then(() => {
         if (active) setLoading(false);
+      });
+      return () => {
+        active = false;
+      };
+    }
+    if (!API_URL) {
+      Promise.resolve().then(() => {
+        if (active) {
+          setError("Live workspace accounts require the hosted FitSpecs service.");
+          setLoading(false);
+        }
       });
       return () => {
         active = false;
@@ -166,6 +181,7 @@ export default function WorkspacePage() {
     setError("");
     setMessage("");
     try {
+      if (!API_URL) throw new Error("Live workspace accounts require the hosted FitSpecs service. Use Explore demo workspace to browse sample data.");
       if (supabaseBrowserClient) {
         const result = mode === "register"
           ? await supabaseBrowserClient.auth.signUp({
@@ -376,6 +392,59 @@ export default function WorkspacePage() {
     }
   };
 
+  if (demoMode) {
+    return (
+      <main className="min-h-screen bg-[#f3f6fa] text-[#0b1f3a]">
+        <header className="border-b border-[#e3e8ef] bg-white">
+          <nav className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 lg:px-8">
+            <Link href="/" className="text-lg font-bold tracking-[-0.04em]">FitSpecs <span className="font-normal text-[#8792a4]">Workspace demo</span></Link>
+            <span className="rounded-full bg-[#edf4fc] px-3 py-1 text-xs font-bold text-[#174c88]">Sample data</span>
+          </nav>
+        </header>
+        <div className="mx-auto max-w-[1180px] px-5 py-9 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Browser-only preview</p>
+              <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em]">Explore demo workspace</h1>
+              <p className="mt-2 text-sm text-[#728096]">No account, email, password, or service request is needed. This preview is not a real shop account and changes are not saved.</p>
+            </div>
+            <button type="button" onClick={() => setDemoMode(false)} className="h-10 rounded-lg border border-[#dfe6ef] bg-white px-4 text-sm font-bold">Return to sign in</button>
+          </div>
+          <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            {[
+              ["Saved laptop models", "1"],
+              ["Saved searches", "1"],
+              ["Research reports", "0"],
+              ["Repair submissions", "0"],
+              ["Pending review", "0"],
+              ["Personal notes", "0"],
+            ].map(([label, count]) => (
+              <article key={label} className="rounded-xl border border-[#e3e8ef] bg-white p-4">
+                <p className="text-2xl font-bold">{count}</p>
+                <p className="mt-1 text-xs text-[#728096]">{label}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+            <section className="rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-6">
+              <h2 className="text-lg font-bold">Saved laptop models</h2>
+              <Link href={`/laptops/${demoLaptop.id}`} className="mt-4 block rounded-xl border border-[#edf1f5] p-4 text-sm font-bold text-[#1769d2]">
+                {demoLaptop.brand} {demoLaptop.model_name} · {demoLaptop.configuration_label}
+                <span className="mt-1 block text-xs font-normal text-[#8792a4]">Demo record · no verified hardware specifications are published</span>
+              </Link>
+              <h2 className="mt-8 text-lg font-bold">Saved searches</h2>
+              <p className="mt-3 rounded-xl bg-[#f7f9fc] p-4 text-sm text-[#66758b]">ThinkPad T480 · Lenovo</p>
+            </section>
+            <section className="rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-6">
+              <h2 className="text-lg font-bold">Repair-outcome submissions</h2>
+              <p className="mt-3 text-sm text-[#8792a4]">No sample repair outcomes are published. This preview does not imply a compatibility result.</p>
+            </section>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   if (!dashboard) {
     if (loading) {
       return (
@@ -423,6 +492,10 @@ export default function WorkspacePage() {
           <p className="mt-4 text-xs leading-5 text-[#8792a4]">
             Workspace records are private to the shop account. Do not store customer credentials or personal data in notes.
           </p>
+          <button type="button" onClick={() => setDemoMode(true)} className="mt-4 h-11 w-full rounded-lg border border-[#dfe6ef] text-sm font-bold text-[#1769d2]">
+            Explore demo workspace
+          </button>
+          {!API_URL && <p className="mt-3 text-xs leading-5 text-[#8792a4]">Live sign-in requires the hosted FitSpecs service. Explore the local sample preview without credentials.</p>}
         </form>
       </main>
     );

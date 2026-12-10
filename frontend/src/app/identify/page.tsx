@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { saveResearchHistory } from "@/lib/workspace";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 type OCRResult = {
@@ -121,6 +121,10 @@ export default function IdentifyComponentPage() {
       setError("Choose a component photo first.");
       return;
     }
+    if (!API_URL) {
+      setError("Live photo identification requires the hosted Python service with OCR configured. OCR does not run in this browser.");
+      return;
+    }
     setBusy(true);
     setError("");
     setSearched(false);
@@ -161,6 +165,10 @@ export default function IdentifyComponentPage() {
   };
 
   const searchCorrectedDetails = async () => {
+    if (!API_URL) {
+      setError("Searching corrected details requires the hosted FitSpecs service.");
+      return;
+    }
     const terms = partNumbers.split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
     if (terms.length > 10) {
       setError("Search no more than 10 part-number candidates at a time.");
@@ -238,12 +246,17 @@ export default function IdentifyComponentPage() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Photo-to-part identification</p>
           <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Identify a component from its label</h1>
           <p className="mt-3 text-sm leading-6 text-[#66758b]">
-            Upload a clear photo to read visible text with optional local OCR, then check candidate part numbers against published FitSpecs records and their evidence. Images are processed for this request only, are not retained in FitSpecs storage, and are not sent to a paid AI service.
+            Live photo identification requires the hosted Python service and its OCR installation; OCR does not run in this browser. Images are processed for the request only and are not retained in FitSpecs storage. Without the hosted service, no identification result is produced.
           </p>
         </div>
 
         <section className="mt-7 grid gap-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
+            {!API_URL && (
+              <p className="mb-4 rounded-xl border border-[#dce8f7] bg-[#f7fbff] p-4 text-sm leading-6 text-[#66758b]">
+                Live identification requires the hosted FitSpecs Python service with Tesseract configured. This demo has no bundled sample photo, so it will not show a fabricated walkthrough or result.
+              </p>
+            )}
             <label htmlFor="component-photo" className="text-sm font-bold">Component photo</label>
             <label className="mt-2 flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] p-5 text-center">
               {previewUrl ? (
@@ -283,8 +296,8 @@ export default function IdentifyComponentPage() {
                 className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal text-[#0b1f3a]"
               />
             </label>
-            <button onClick={identifyFromPhoto} disabled={!file || busy} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#1769d2] px-4 text-sm font-bold text-white disabled:opacity-50">
-              <Upload size={16} /> {busy ? "Reading photo…" : "Read photo and find candidates"}
+            <button onClick={identifyFromPhoto} disabled={!file || busy || !API_URL} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#1769d2] px-4 text-sm font-bold text-white disabled:opacity-50">
+              <Upload size={16} /> {busy ? "Reading photo…" : API_URL ? "Read photo and find candidates" : "Live identification requires hosted service"}
             </button>
           </div>
 
@@ -317,7 +330,7 @@ export default function IdentifyComponentPage() {
               <input type="checkbox" checked={visuallyConfirmed} onChange={(event) => setVisuallyConfirmed(event.target.checked)} className="mt-1" />
               I manually checked every part-number candidate above against the photo. This confirms only the catalog part-number match, not laptop compatibility.
             </label>
-            <button onClick={searchCorrectedDetails} disabled={busy} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50">
+            <button onClick={searchCorrectedDetails} disabled={busy || !API_URL} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50">
               <Search size={16} /> Search corrected details
             </button>
             {ocrText && (

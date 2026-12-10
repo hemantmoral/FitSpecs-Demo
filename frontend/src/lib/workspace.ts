@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 const TOKEN_KEY = "fitspecs-workspace-access-token";
 
 export type WorkspaceHistoryPayload = {
@@ -28,6 +28,7 @@ export function clearWorkspaceToken(): void {
 }
 
 export async function workspaceFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  if (!API_URL) throw new Error("Live workspace features require the hosted FitSpecs service.");
   const token = getWorkspaceToken();
   if (!token) throw new Error("Sign in to your repair-shop workspace first.");
   const headers = new Headers(init.headers);

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { supabaseBrowserClient } from "@/lib/supabase";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 type Stats = Record<string, number>;
 type Review = {
@@ -262,6 +262,10 @@ export default function AdminPage() {
   }), [accessToken, password, username]);
 
   const load = async (token = accessToken, reportStatus = repairReportStatus) => {
+    if (!API_URL) {
+      setMessage("Admin access requires the hosted FitSpecs service.");
+      return;
+    }
     setLoading(true);
     try {
       const [statsResponse, reviewsResponse, laptopsResponse, sourcesResponse, compatibilityResponse, componentsResponse, repairReportsResponse] = await Promise.all([

@@ -31,26 +31,37 @@ type LaptopResult = {
 type Brand = {
   id: number;
   name: string;
-  slug: string;
-  website: string | null;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+function navigateToStaticRoute(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented
+    || event.button !== 0
+    || event.metaKey
+    || event.ctrlKey
+    || event.shiftKey
+    || event.altKey
+  ) return;
+  event.preventDefault();
+  window.location.assign(event.currentTarget.href);
+}
+
+const popularLaptops = sampleLaptopRecords.map(({ laptop }) => ({
+  id: laptop.id,
+  brand: laptop.brand,
+  model_name: laptop.model_name,
+  machine_type: laptop.machine_type,
+  family_name: laptop.family_name,
+}));
 
 export default function Home() {
   const [manufacturer, setManufacturer] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Storage");
   const [results, setResults] = useState<LaptopResult[]>([]);
-  const popularLaptops = sampleLaptopRecords.map(({ laptop }) => ({
-    id: laptop.id,
-    brand: laptop.brand,
-    model_name: laptop.model_name,
-    machine_type: laptop.machine_type,
-  }));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [brands, setBrands] = useState<Brand[]>([]);
-  const [apiError, setApiError] = useState("");
+  const brands: Brand[] = Array.from(new Set(popularLaptops.map((laptop) => laptop.brand)))
+    .map((name, index) => ({ id: index + 1, name }));
   const [savedSearchMessage, setSavedSearchMessage] = useState("");
   const [savedSearchError, setSavedSearchError] = useState("");
 
@@ -69,33 +80,18 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/brands`)
-      .then(async (brandResponse) => {
-        if (!brandResponse.ok) throw new Error("FitSpecs data is temporarily unavailable.");
-        setBrands(await brandResponse.json() as Brand[]);
-        setApiError("");
-      })
-      .catch(() => setApiError("Could not load manufacturer data. Check the API connection and try again."));
-  }, []);
-
-  useEffect(() => {
     const timer = window.setTimeout(async () => {
       if (!query.trim()) {
         setResults([]);
-        setApiError("");
         return;
       }
-      try {
-        const params = new URLSearchParams({ q: query });
-        if (manufacturer) params.set("brand", manufacturer);
-        const response = await fetch(`${API_URL}/api/laptops/search?${params.toString()}`);
-        if (!response.ok) throw new Error("Search request failed");
-        setResults(await response.json());
-        setApiError("");
-      } catch {
-        setResults([]);
-        setApiError("Search is temporarily unavailable. Please try again.");
-      }
+      const normalizedQuery = query.trim().toLocaleLowerCase();
+      setResults(popularLaptops.filter((laptop) => (
+        (!manufacturer || laptop.brand === manufacturer)
+        && `${laptop.brand} ${laptop.family_name} ${laptop.model_name} ${laptop.machine_type ?? ""}`
+          .toLocaleLowerCase()
+          .includes(normalizedQuery)
+      )));
     }, 300);
     return () => window.clearTimeout(timer);
   }, [query, manufacturer]);
@@ -131,30 +127,30 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#f7f9fc] text-[#0b1f3a]">
       <header className="relative z-40 border-b border-[#e8edf4] bg-white/95">
-        <nav className="mx-auto flex h-20 max-w-[1180px] items-center justify-between px-5 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="FitSpecs home">
+        <nav className="mx-auto flex h-20 max-w-[1180px] items-center gap-4 px-5 lg:px-8">
+          <Link href="/" prefetch={false} onClick={navigateToStaticRoute} className="flex shrink-0 items-center gap-2.5" aria-label="FitSpecs home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#1769d2] text-white">
               <Cpu size={20} strokeWidth={2.2} />
             </span>
             <span className="text-xl font-bold tracking-[-0.04em]">FitSpecs</span>
           </Link>
 
-          <div className="hidden items-center gap-8 text-[14px] font-semibold text-[#53627a] md:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-between px-4 text-[14px] font-semibold text-[#53627a] xl:flex">
             <a className="nav-link" href="#explore">Explore laptops</a>
             <a className="nav-link" href="#components">Components</a>
-            <Link className="nav-link" href="/identify">Identify from photo</Link>
-            <Link className="nav-link" href="/components/compare">Compare parts</Link>
-            <Link className="nav-link" href="/repair-reports">Repair reports</Link>
-            <Link className="nav-link" href="/workspace">Workspace</Link>
+            <Link className="nav-link" href="/identify" prefetch={false} onClick={navigateToStaticRoute}>Identify from photo</Link>
+            <Link className="nav-link" href="/components/compare" prefetch={false} onClick={navigateToStaticRoute}>Compare parts</Link>
+            <Link className="nav-link" href="/repair-reports" prefetch={false} onClick={navigateToStaticRoute}>Repair reports</Link>
+            <Link className="nav-link" href="/workspace" prefetch={false} onClick={navigateToStaticRoute}>Workspace</Link>
             <a className="nav-link" href="#how">How it works</a>
             <a className="nav-link" href="#about">About</a>
           </div>
 
-          <a href="#search" className="hidden h-10 items-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-semibold md:flex">
+          <a href="#search" className="hidden h-10 shrink-0 items-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-semibold xl:flex">
             <Search size={16} /> Search
           </a>
           <button
-            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e3e8ef] md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e3e8ef] xl:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
           >
@@ -162,14 +158,15 @@ export default function Home() {
           </button>
         </nav>
         {mobileOpen && (
-          <div className="absolute left-0 right-0 border-b border-[#e8edf4] bg-white px-5 py-5 shadow-lg md:hidden">
+          <div className="absolute left-0 right-0 border-b border-[#e8edf4] bg-white px-5 py-5 shadow-lg xl:hidden">
             <div className="mx-auto flex max-w-[1180px] flex-col gap-4 text-sm font-semibold">
               <a href="#explore" onClick={() => setMobileOpen(false)}>Explore laptops</a>
               <a href="#components" onClick={() => setMobileOpen(false)}>Components</a>
-              <Link href="/identify" onClick={() => setMobileOpen(false)}>Identify from photo</Link>
-              <Link href="/components/compare" onClick={() => setMobileOpen(false)}>Compare parts</Link>
-              <Link href="/repair-reports" onClick={() => setMobileOpen(false)}>Repair reports</Link>
-              <Link href="/workspace" onClick={() => setMobileOpen(false)}>Workspace</Link>
+              <Link href="/identify" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Identify from photo</Link>
+              <Link href="/components/compare" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Compare parts</Link>
+              <Link href="/repair-reports" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Repair reports</Link>
+              <Link href="/workspace" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Workspace</Link>
+              <a href="#search" onClick={() => setMobileOpen(false)}>Search</a>
               <a href="#how" onClick={() => setMobileOpen(false)}>How it works</a>
               <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
             </div>
@@ -217,9 +214,9 @@ export default function Home() {
                   ))}
                 </div>
               )}
-              {query.trim() && results.length === 0 && !apiError && (
+              {query.trim() && results.length === 0 && (
                 <p className="absolute left-0 right-0 top-[68px] z-30 rounded-xl border border-[#dde5ef] bg-white px-4 py-3 text-sm text-[#728096]">
-                  No matching laptop records.
+                  No matching laptop in the public demo records.
                 </p>
               )}
             </label>
@@ -248,7 +245,6 @@ export default function Home() {
               {savedSearchError || savedSearchMessage} <Link href="/workspace" className="font-bold underline">Workspace</Link>
             </p>
           )}
-          {apiError && <p role="status" className="mx-auto mt-4 max-w-[980px] text-left text-sm text-[#b44b4b]">{apiError}</p>}
         </div>
       </section>
 
@@ -286,7 +282,7 @@ export default function Home() {
                   <ArrowRight className="text-[#a1abba] transition group-hover:translate-x-1 group-hover:text-[#1769d2]" size={18} />
                 </Link>
               ))}
-              {popularLaptops.length === 0 && !apiError && (
+              {popularLaptops.length === 0 && (
                 <p className="rounded-2xl border border-[#e5eaf1] bg-white p-5 text-sm text-[#728096]">No public laptop records yet.</p>
               )}
             </div>

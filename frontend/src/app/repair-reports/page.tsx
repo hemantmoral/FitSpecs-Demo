@@ -4,17 +4,19 @@ import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { ArrowLeft, Upload } from "lucide-react";
 import Link from "next/link";
 import { getWorkspaceToken, workspaceFetch } from "@/lib/workspace";
+import { sampleLaptopRecords } from "@/lib/sample-laptops";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+const DRAFT_KEY = "fitspecs-repair-report-draft";
 
-type Laptop = {
-  id: number;
-  brand: string;
-  family_name: string;
-  model_name: string;
-  machine_type: string | null;
-  product_number: string | null;
-};
+const laptops = sampleLaptopRecords.map(({ laptop }) => ({
+  id: laptop.id,
+  brand: laptop.brand,
+  family_name: laptop.family_name,
+  model_name: laptop.model_name,
+  machine_type: laptop.machine_type,
+  product_number: laptop.product_number,
+}));
 
 type ReportForm = {
   brand: string;
@@ -56,9 +58,14 @@ const outcomes = [
   ["NOT_YET_TESTED", "Not yet tested"],
 ];
 
+function isReportForm(value: unknown): value is ReportForm {
+  return typeof value === "object"
+    && value !== null
+    && Object.keys(initialForm).every((key) => typeof (value as Record<string, unknown>)[key] === "string");
+}
+
 export default function RepairReportsPage() {
   const [form, setForm] = useState(initialForm);
-  const [laptops, setLaptops] = useState<Laptop[]>([]);
   const [selectedLaptopId, setSelectedLaptopId] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -67,26 +74,36 @@ export default function RepairReportsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch(`${API_URL}/api/laptops?limit=100`)
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Could not load laptop options.");
-        const page = await response.json() as { items: Laptop[] };
-        if (active) setLaptops(page.items);
-        const params = new URLSearchParams(window.location.search);
-        if (active && params.has("model")) {
-          setForm((current) => ({
-            ...current,
-            brand: params.get("brand") ?? current.brand,
-            family: params.get("family") ?? current.family,
-            exact_model: params.get("model") ?? current.exact_model,
-            machine_type: params.get("machine_type") ?? current.machine_type,
-            product_number: params.get("product_number") ?? current.product_number,
-          }));
+    Promise.resolve().then(() => {
+      if (!active) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("model")) {
+        setForm((current) => ({
+          ...current,
+          brand: params.get("brand") ?? current.brand,
+          family: params.get("family") ?? current.family,
+          exact_model: params.get("model") ?? current.exact_model,
+          machine_type: params.get("machine_type") ?? current.machine_type,
+          product_number: params.get("product_number") ?? current.product_number,
+        }));
+      }
+
+      try {
+        const savedDraft = window.localStorage.getItem(DRAFT_KEY);
+        if (!savedDraft) return;
+        const draft: unknown = JSON.parse(savedDraft);
+        if (typeof draft !== "object" || draft === null || !("form" in draft) || !isReportForm(draft.form)) {
+          throw new Error("Saved draft has an invalid format.");
         }
-      })
-      .catch(() => {
-        if (active) setError("Laptop options could not be loaded. You can still enter the exact model details manually.");
-      });
+        setForm(draft.form);
+        if ("selectedLaptopId" in draft && typeof draft.selectedLaptopId === "string") {
+          setSelectedLaptopId(draft.selectedLaptopId);
+        }
+        setMessage("Restored a local draft from this browser. It has not been submitted for review.");
+      } catch (reason) {
+        setError(reason instanceof Error ? reason.message : "Could not read the saved local draft.");
+      }
+    });
     return () => {
       active = false;
     };
@@ -94,11 +111,13 @@ export default function RepairReportsPage() {
 
   const updateField = (field: keyof ReportForm, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
+    setMessage("");
   };
 
   const chooseLaptop = (event: ChangeEvent<HTMLSelectElement>) => {
     const laptop = laptops.find((item) => String(item.id) === event.target.value);
     setSelectedLaptopId(event.target.value);
+    setMessage("");
     if (!laptop) return;
     setForm((current) => ({
       ...current,
@@ -131,6 +150,10 @@ export default function RepairReportsPage() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (!API_URL) {
+      setError("Live report submission requires the hosted FitSpecs service. Save a local draft instead.");
+      return;
+    }
     setBusy(true);
     setError("");
     setMessage("");
@@ -155,7 +178,7 @@ export default function RepairReportsPage() {
         const result = await response.json();
         throw new Error(result.detail ?? "Could not submit report.");
       }
-      setMessage("Report submitted as PENDING REVIEW. It will only contribute to public counts after an administrator approves it.");
+      setMessage("The hosted service accepted this report for review. It will contribute to public counts only after administrator approval.");
       setForm(initialForm);
       setSelectedLaptopId("");
       setPhotos([]);
@@ -165,6 +188,16 @@ export default function RepairReportsPage() {
       setError(reason instanceof Error ? reason.message : "Could not submit report.");
     } finally {
       setBusy(false);
+    }
+  };
+
+  const saveDraft = () => {
+    setError("");
+    try {
+      window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, selectedLaptopId }));
+      setMessage("Local draft saved in this browser only. It has not been submitted for review; selected photos are not included.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not save the local draft.");
     }
   };
 
@@ -186,13 +219,16 @@ export default function RepairReportsPage() {
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#66758b]">
             Submit the exact laptop and part numbers, installation result, and optional photos. Every report is private while pending and enters public evidence counts only after review.
           </p>
+          <p className="mt-2 max-w-3xl text-xs leading-5 text-[#8792a4]">
+            The laptop selector uses the public demo records. Save a browser-only draft here; live submission is available only when the hosted service is configured.
+          </p>
         </div>
 
         <form onSubmit={submit} className="mt-7 space-y-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7">
           <section>
             <h2 className="text-base font-bold">Laptop identification</h2>
             <label className="mt-4 block text-xs font-bold text-[#66758b]">
-              Choose a published laptop if available
+              Choose a laptop from the public demo records
               <select value={selectedLaptopId} onChange={chooseLaptop} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a]">
                 <option value="">Enter model details manually</option>
                 {laptops.map((laptop) => (
@@ -280,9 +316,14 @@ export default function RepairReportsPage() {
           </p>
           {error && <p role="alert" className="text-sm text-[#b44b4b]">{error}</p>}
           {message && <p role="status" className="text-sm text-emerald-800">{message}</p>}
-          <button disabled={busy} className="h-11 rounded-lg bg-[#1769d2] px-5 text-sm font-bold text-white disabled:opacity-50">
-            {busy ? "Submitting…" : "Submit for review"}
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={saveDraft} className="h-11 rounded-lg border border-[#dfe6ef] px-5 text-sm font-bold text-[#1769d2]">
+              Save local draft
+            </button>
+            <button disabled={busy || !API_URL} className="h-11 rounded-lg bg-[#1769d2] px-5 text-sm font-bold text-white disabled:opacity-50">
+              {busy ? "Submitting…" : API_URL ? "Submit for review" : "Live submission requires hosted service"}
+            </button>
+          </div>
         </form>
       </div>
     </main>
