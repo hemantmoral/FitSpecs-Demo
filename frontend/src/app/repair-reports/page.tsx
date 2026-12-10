@@ -1,0 +1,290 @@
+"use client";
+
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { ArrowLeft, Upload } from "lucide-react";
+import Link from "next/link";
+import { getWorkspaceToken, workspaceFetch } from "@/lib/workspace";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+type Laptop = {
+  id: number;
+  brand: string;
+  family_name: string;
+  model_name: string;
+  machine_type: string | null;
+  product_number: string | null;
+};
+
+type ReportForm = {
+  brand: string;
+  family: string;
+  exact_model: string;
+  machine_type: string;
+  product_number: string;
+  original_part_number: string;
+  replacement_part_number: string;
+  component_category: string;
+  installation_outcome: string;
+  physically_fitted: string;
+  functioned_correctly: string;
+  modifications_required: string;
+  notes: string;
+};
+
+const initialForm: ReportForm = {
+  brand: "",
+  family: "",
+  exact_model: "",
+  machine_type: "",
+  product_number: "",
+  original_part_number: "",
+  replacement_part_number: "",
+  component_category: "",
+  installation_outcome: "NOT_YET_TESTED",
+  physically_fitted: "",
+  functioned_correctly: "",
+  modifications_required: "",
+  notes: "",
+};
+
+const outcomes = [
+  ["SUCCESSFUL_INSTALLATION", "Successful installation"],
+  ["FITTED_DID_NOT_FUNCTION", "Physically fitted but did not function"],
+  ["DID_NOT_FIT", "Did not physically fit"],
+  ["REQUIRED_MODIFICATION", "Required modification"],
+  ["NOT_YET_TESTED", "Not yet tested"],
+];
+
+export default function RepairReportsPage() {
+  const [form, setForm] = useState(initialForm);
+  const [laptops, setLaptops] = useState<Laptop[]>([]);
+  const [selectedLaptopId, setSelectedLaptopId] = useState("");
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/api/laptops?limit=100`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load laptop options.");
+        const page = await response.json() as { items: Laptop[] };
+        if (active) setLaptops(page.items);
+        const params = new URLSearchParams(window.location.search);
+        if (active && params.has("model")) {
+          setForm((current) => ({
+            ...current,
+            brand: params.get("brand") ?? current.brand,
+            family: params.get("family") ?? current.family,
+            exact_model: params.get("model") ?? current.exact_model,
+            machine_type: params.get("machine_type") ?? current.machine_type,
+            product_number: params.get("product_number") ?? current.product_number,
+          }));
+        }
+      })
+      .catch(() => {
+        if (active) setError("Laptop options could not be loaded. You can still enter the exact model details manually.");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const updateField = (field: keyof ReportForm, value: string) => {
+    setForm((current) => ({ ...current, [field]: value }));
+  };
+
+  const chooseLaptop = (event: ChangeEvent<HTMLSelectElement>) => {
+    const laptop = laptops.find((item) => String(item.id) === event.target.value);
+    setSelectedLaptopId(event.target.value);
+    if (!laptop) return;
+    setForm((current) => ({
+      ...current,
+      brand: laptop.brand,
+      family: laptop.family_name,
+      exact_model: laptop.model_name,
+      machine_type: laptop.machine_type ?? "",
+      product_number: laptop.product_number ?? "",
+    }));
+  };
+
+  const chooseOutcome = (value: string) => {
+    setForm((current) => {
+      const next = { ...current, installation_outcome: value };
+      if (value === "SUCCESSFUL_INSTALLATION") {
+        next.physically_fitted = "true";
+        next.functioned_correctly = "true";
+      } else if (value === "FITTED_DID_NOT_FUNCTION") {
+        next.physically_fitted = "true";
+        next.functioned_correctly = "false";
+      } else if (value === "DID_NOT_FIT") {
+        next.physically_fitted = "false";
+        next.functioned_correctly = "";
+      } else if (value === "NOT_YET_TESTED") {
+        next.functioned_correctly = "";
+      }
+      return next;
+    });
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setMessage("");
+    const report = {
+      ...form,
+      machine_type: form.machine_type || null,
+      product_number: form.product_number || null,
+      physically_fitted: form.physically_fitted === "" ? null : form.physically_fitted === "true",
+      functioned_correctly: form.functioned_correctly === "" ? null : form.functioned_correctly === "true",
+      modifications_required: form.modifications_required || null,
+      notes: form.notes || null,
+    };
+    const data = new FormData();
+    data.append("report", JSON.stringify(report));
+    photos.forEach((photo) => data.append("photos", photo));
+    try {
+      const request = { method: "POST", body: data };
+      const response = getWorkspaceToken()
+        ? await workspaceFetch("/api/repair-reports", request)
+        : await fetch(`${API_URL}/api/repair-reports`, request);
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.detail ?? "Could not submit report.");
+      }
+      setMessage("Report submitted as PENDING REVIEW. It will only contribute to public counts after an administrator approves it.");
+      setForm(initialForm);
+      setSelectedLaptopId("");
+      setPhotos([]);
+      const fileInput = document.getElementById("installation-photos") as HTMLInputElement | null;
+      if (fileInput) fileInput.value = "";
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not submit report.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a]">
+      <header className="border-b border-[#e8edf4] bg-white">
+        <nav className="mx-auto flex h-16 max-w-[900px] items-center justify-between px-5">
+          <Link href="/" className="font-bold tracking-[-0.04em]">FitSpecs</Link>
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b]">
+            <ArrowLeft size={16} /> Back to search
+          </Link>
+        </nav>
+      </header>
+
+      <div className="mx-auto max-w-[900px] px-5 py-10">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Technician contribution</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Report a repair outcome</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#66758b]">
+            Submit the exact laptop and part numbers, installation result, and optional photos. Every report is private while pending and enters public evidence counts only after review.
+          </p>
+        </div>
+
+        <form onSubmit={submit} className="mt-7 space-y-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7">
+          <section>
+            <h2 className="text-base font-bold">Laptop identification</h2>
+            <label className="mt-4 block text-xs font-bold text-[#66758b]">
+              Choose a published laptop if available
+              <select value={selectedLaptopId} onChange={chooseLaptop} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a]">
+                <option value="">Enter model details manually</option>
+                {laptops.map((laptop) => (
+                  <option key={laptop.id} value={laptop.id}>{laptop.brand} {laptop.model_name} · {laptop.machine_type ?? "type not listed"}</option>
+                ))}
+              </select>
+            </label>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {([
+                ["brand", "Brand"],
+                ["family", "Laptop family"],
+                ["exact_model", "Exact model"],
+                ["machine_type", "Machine type"],
+                ["product_number", "Product number"],
+              ] as const).map(([field, label]) => (
+                <label key={field} className="text-xs font-bold text-[#66758b]">
+                  {label}{field !== "machine_type" && field !== "product_number" ? " *" : ""}
+                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required={field === "brand" || field === "family" || field === "exact_model"} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+                </label>
+              ))}
+            </div>
+          </section>
+
+          <section className="border-t border-[#edf1f5] pt-5">
+            <h2 className="text-base font-bold">Parts and installation</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {([
+                ["component_category", "Component category"],
+                ["original_part_number", "Original component part number"],
+                ["replacement_part_number", "Replacement part number"],
+              ] as const).map(([field, label]) => (
+                <label key={field} className="text-xs font-bold text-[#66758b]">
+                  {label} *
+                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+                </label>
+              ))}
+              <label className="text-xs font-bold text-[#66758b]">
+                Installation outcome *
+                <select value={form.installation_outcome} onChange={(event) => chooseOutcome(event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                  {outcomes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label className="text-xs font-bold text-[#66758b]">
+                Did it physically fit?
+                <select value={form.physically_fitted} onChange={(event) => updateField("physically_fitted", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                  <option value="">Unknown / not assessed</option><option value="true">Yes</option><option value="false">No</option>
+                </select>
+              </label>
+              <label className="text-xs font-bold text-[#66758b]">
+                Did it function correctly?
+                <select value={form.functioned_correctly} onChange={(event) => updateField("functioned_correctly", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                  <option value="">Unknown / not tested</option><option value="true">Yes</option><option value="false">No</option>
+                </select>
+              </label>
+              <label className="text-xs font-bold text-[#66758b] sm:col-span-2">
+                Modifications required
+                <textarea value={form.modifications_required} onChange={(event) => updateField("modifications_required", event.target.value)} required={form.installation_outcome === "REQUIRED_MODIFICATION"} className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal" />
+              </label>
+            </div>
+          </section>
+
+          <section className="border-t border-[#edf1f5] pt-5">
+            <label className="block text-xs font-bold text-[#66758b]">
+              Additional notes
+              <textarea value={form.notes} onChange={(event) => updateField("notes", event.target.value)} maxLength={10000} className="mt-1.5 min-h-24 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal" />
+            </label>
+            <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] px-4 py-6 text-center text-sm font-bold text-[#66758b]">
+              <Upload size={20} className="mb-2 text-[#1769d2]" />
+              Add optional installation photos (up to 3, 5 MB each)
+              <span className="mt-1 text-xs font-normal">JPG, PNG, or WEBP. Only administrators can view uploaded photos.</span>
+              <input
+                id="installation-photos"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                multiple
+                onChange={(event) => setPhotos(Array.from(event.target.files ?? []))}
+                className="sr-only"
+              />
+            </label>
+            {photos.length > 0 && <p className="mt-2 text-xs text-[#728096]">{photos.map((photo) => photo.name).join(", ")}</p>}
+          </section>
+
+          <p className="rounded-xl bg-[#f7f9fc] p-4 text-xs leading-5 text-[#728096]">
+            Do not include names, email addresses, shop details, serial numbers, or other personal information in notes or photos. FitSpecs does not request contributor identity. Approved results are displayed only as aggregated report counts and never prove universal compatibility.
+          </p>
+          {error && <p role="alert" className="text-sm text-[#b44b4b]">{error}</p>}
+          {message && <p role="status" className="text-sm text-emerald-800">{message}</p>}
+          <button disabled={busy} className="h-11 rounded-lg bg-[#1769d2] px-5 text-sm font-bold text-white disabled:opacity-50">
+            {busy ? "Submitting…" : "Submit for review"}
+          </button>
+        </form>
+      </div>
+    </main>
+  );
+}
