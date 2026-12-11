@@ -130,7 +130,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f7f9fc] text-[#0b1f3a]">
-      <header className="relative z-40 border-b border-[#e8edf4] bg-white/95">
+      <header className="relative z-40 border-b border-[#e8edf4] bg-white/95 dark:border-[#1e3a5c] dark:bg-[#112440]/95">
         <nav className="mx-auto flex h-20 max-w-[1180px] items-center gap-4 px-5 lg:px-8">
           <Link href="/" prefetch={false} onClick={navigateToStaticRoute} className="flex shrink-0 items-center gap-2.5" aria-label="FitSpecs home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#1769d2] text-white">
@@ -140,29 +140,29 @@ export default function Home() {
           </Link>
 
           <div className="hidden min-w-0 flex-1 items-center justify-between px-4 text-[14px] font-semibold text-[#53627a] xl:flex">
-            <a className="nav-link" href="#explore">Explore laptops</a>
-            <a className="nav-link" href="#components">Components</a>
-            <Link className="nav-link" href="/identify" prefetch={false} onClick={navigateToStaticRoute}>Identify from photo</Link>
-            <Link className="nav-link" href="/components/compare" prefetch={false} onClick={navigateToStaticRoute}>Compare parts</Link>
-            <Link className="nav-link" href="/repair-reports" prefetch={false} onClick={navigateToStaticRoute}>Repair reports</Link>
-            <Link className="nav-link" href="/workspace" prefetch={false} onClick={navigateToStaticRoute}>Workspace</Link>
-            <a className="nav-link" href="#how">How it works</a>
-            <a className="nav-link" href="#about">About</a>
+            <a className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="#explore">Explore laptops</a>
+            <a className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="#components">Components</a>
+            <Link className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="/identify" prefetch={false} onClick={navigateToStaticRoute}>Identify from photo</Link>
+            <Link className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="/components/compare" prefetch={false} onClick={navigateToStaticRoute}>Compare parts</Link>
+            <Link className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="/repair-reports" prefetch={false} onClick={navigateToStaticRoute}>Repair reports</Link>
+            <Link className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="/workspace" prefetch={false} onClick={navigateToStaticRoute}>Workspace</Link>
+            <a className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="#how">How it works</a>
+            <a className="nav-link text-[#53627a] dark:text-[#a8b4c7]" href="#about">About</a>
           </div>
 
-          <a href="#search" className="hidden h-10 shrink-0 items-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-semibold xl:flex">
+          <a href="#search" className="hidden h-10 shrink-0 items-center gap-2 rounded-lg border border-[#dfe6ef] bg-white px-4 text-sm font-semibold text-[#66758b] hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:text-[#a8b4c7] dark:hover:bg-[#1a3254] xl:flex">
             <Search size={16} /> Search
           </a>
           <button
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:hover:bg-[#1a3254] transition-colors"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white text-[#66758b] hover:bg-[#f7f9fc] dark:border-[#3a5a7e] dark:bg-[#1a3254] dark:text-[#e8edf4] dark:hover:bg-[#224066] transition-colors"
             title={theme === "light" ? "Dark mode" : "Light mode"}
           >
-            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+            {theme === "light" ? <Moon size={20} strokeWidth={2} /> : <Sun size={20} strokeWidth={2} />}
           </button>
           <button
-            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e3e8ef] xl:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e3e8ef] text-[#53627a] dark:border-[#2a4a6e] dark:text-[#a8b4c7] xl:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
           >
@@ -170,17 +170,17 @@ export default function Home() {
           </button>
         </nav>
         {mobileOpen && (
-          <div className="absolute left-0 right-0 border-b border-[#e8edf4] bg-white px-5 py-5 shadow-lg xl:hidden">
-            <div className="mx-auto flex max-w-[1180px] flex-col gap-4 text-sm font-semibold">
-              <a href="#explore" onClick={() => setMobileOpen(false)}>Explore laptops</a>
-              <a href="#components" onClick={() => setMobileOpen(false)}>Components</a>
-              <Link href="/identify" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Identify from photo</Link>
-              <Link href="/components/compare" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Compare parts</Link>
-              <Link href="/repair-reports" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Repair reports</Link>
-              <Link href="/workspace" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Workspace</Link>
-              <a href="#search" onClick={() => setMobileOpen(false)}>Search</a>
-              <a href="#how" onClick={() => setMobileOpen(false)}>How it works</a>
-              <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
+          <div className="absolute left-0 right-0 border-b border-[#e8edf4] bg-white dark:border-[#1e3a5c] dark:bg-[#112440] px-5 py-5 shadow-lg xl:hidden">
+            <div className="mx-auto flex max-w-[1180px] flex-col gap-4 text-sm font-semibold text-[#0b1f3a] dark:text-[#f0f4fa]">
+              <a className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="#explore" onClick={() => setMobileOpen(false)}>Explore laptops</a>
+              <a className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="#components" onClick={() => setMobileOpen(false)}>Components</a>
+              <Link className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="/identify" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Identify from photo</Link>
+              <Link className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="/components/compare" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Compare parts</Link>
+              <Link className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="/repair-reports" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Repair reports</Link>
+              <Link className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="/workspace" prefetch={false} onClick={(event) => { setMobileOpen(false); navigateToStaticRoute(event); }}>Workspace</Link>
+              <a className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="#search" onClick={() => setMobileOpen(false)}>Search</a>
+              <a className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="#how" onClick={() => setMobileOpen(false)}>How it works</a>
+              <a className="text-[#0b1f3a] dark:text-[#f0f4fa]" href="#about" onClick={() => setMobileOpen(false)}>About</a>
             </div>
           </div>
         )}
