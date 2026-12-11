@@ -129,14 +129,14 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f7f9fc] text-[#0b1f3a]">
+    <main className="min-h-screen overflow-hidden bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
       <header className="relative z-40 border-b border-[#e8edf4] bg-white/95 dark:border-[#1e3a5c] dark:bg-[#112440]/95">
         <nav className="mx-auto flex h-20 max-w-[1180px] items-center gap-4 px-5 lg:px-8">
           <Link href="/" prefetch={false} onClick={navigateToStaticRoute} className="flex shrink-0 items-center gap-2.5" aria-label="FitSpecs home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#1769d2] text-white">
               <Cpu size={20} strokeWidth={2.2} />
             </span>
-            <span className="text-xl font-bold tracking-[-0.04em]">FitSpecs</span>
+            <span className="text-xl font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs</span>
           </Link>
 
           <div className="hidden min-w-0 flex-1 items-center justify-between px-4 text-[14px] font-semibold text-[#53627a] xl:flex">

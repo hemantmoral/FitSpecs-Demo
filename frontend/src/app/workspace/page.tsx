@@ -461,7 +461,7 @@ export default function WorkspacePage() {
   if (!dashboard) {
     if (loading) {
       return (
-        <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-sm font-semibold text-[#66758b]">
+        <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-sm font-semibold text-[#66758b] dark:bg-[#0b1f3a] dark:text-[#a8b4c7]">
           Checking workspace session…
         </main>
       );

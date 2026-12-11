@@ -15,7 +15,7 @@ export default async function LaptopPage({ params }: {
 
   if (!data) {
     return (
-      <main className="mx-auto max-w-[1180px] px-5 py-24 dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
+      <main className="mx-auto max-w-[1180px] px-5 py-24 bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
         <h1 className="text-3xl font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Laptop not found</h1>
         <Link className="mt-4 inline-block text-sm font-bold text-[#1769d2] dark:text-[#5aa0f7]" href="/">Return to search</Link>
       </main>
