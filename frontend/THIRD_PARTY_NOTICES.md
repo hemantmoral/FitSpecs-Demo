@@ -1,10 +1,14 @@
 # Third-party notices
 
-## React Bits - Target Cursor
+## React Bits
 
 The Target Cursor component in `src/components/TargetCursor.tsx` is based on
 the React Bits TypeScript/Tailwind implementation:
 https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Animations/TargetCursor
+
+The Specular Button component in `src/components/SpecularButton.tsx` is based
+on the React Bits TypeScript/Tailwind implementation:
+https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Components/SpecularButton
 
 Copyright (c) 2026 David Haz
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import SpecularButton from "@/components/SpecularButton";
 import { readApiError, saveResearchHistory, workspaceFetch } from "@/lib/workspace";
 
 export default function WorkspaceLaptopActions({
@@ -60,9 +61,9 @@ export default function WorkspaceLaptopActions({
     <section className="rounded-2xl border border-[#e5eaf1] bg-white p-5 dark:border-[#1e3a5c] dark:bg-[#112440]">
       <h2 className="text-sm font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Repair-shop workspace</h2>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button onClick={saveLaptop} disabled={busy} className="h-9 rounded-lg bg-[#1769d2] px-3 text-xs font-bold text-white disabled:opacity-50">
+        <SpecularButton size="sm" radius={8} onClick={saveLaptop} disabled={busy} className="h-9 rounded-lg px-3 text-xs font-bold disabled:opacity-50">
           Save laptop
-        </button>
+        </SpecularButton>
         <button onClick={saveReport} disabled={busy} className="h-9 rounded-lg border border-[#dfe6ef] px-3 text-xs font-bold dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa] disabled:opacity-50">
           Save compatibility research
         </button>
