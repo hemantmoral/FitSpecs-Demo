@@ -257,7 +257,7 @@ const FolderFloat: React.FC<FolderFloatProps> = ({
     const tick = (now: number) => {
       const s = world.current;
       if (!s.engine) return;
-      const dt = s.last ? Math.min(16.667, now - s.last) : 16;
+      const dt = s.last ? Math.min(16.666, now - s.last) : 16;
       s.last = now;
       if (!s.t0) s.t0 = now;
       const t = (now - s.t0) / 1000;

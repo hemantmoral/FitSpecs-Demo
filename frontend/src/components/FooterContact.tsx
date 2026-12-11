@@ -8,6 +8,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Mail } from "lucide-react";
 import FolderFloat, { type FolderFloatItem } from "@/components/FolderFloat";
+import { createGmailComposeUrl } from "@/lib/gmail";
 
 const contactItems: FolderFloatItem[] = [
   {
@@ -27,14 +28,14 @@ const contactItems: FolderFloatItem[] = [
   },
   {
     label: "Email",
-    value: "mailto:moral.hemant06@gmail.com",
+    value: createGmailComposeUrl(),
     icon: <Mail size={17} strokeWidth={2} />,
   },
 ];
 
 function openContact(value: string) {
-  if (value.startsWith("mailto:")) {
-    window.location.href = value;
+  if (value.startsWith("https://mail.google.com/")) {
+    window.location.assign(value);
     return;
   }
 

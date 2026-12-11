@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import { createGmailComposeUrl } from "@/lib/gmail";
 
 export const metadata: Metadata = {
   title: "Privacy | FitSpecs",
@@ -61,7 +62,9 @@ export default function PrivacyPage() {
           email{" "}
           <a
             className="font-semibold text-brand-primary underline"
-            href="mailto:moral.hemant06@gmail.com"
+            href={createGmailComposeUrl({ subject: "FitSpecs privacy question" })}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             moral.hemant06@gmail.com
           </a>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import { createGmailComposeUrl } from "@/lib/gmail";
 
 export const metadata: Metadata = {
   title: "Terms | FitSpecs",
@@ -60,7 +61,16 @@ export default function TermsPage() {
           >
             data correction page
           </a>{" "}
-          or email moral.hemant06@gmail.com.
+          or email{" "}
+          <a
+            className="font-semibold text-brand-primary underline"
+            href={createGmailComposeUrl({ subject: "FitSpecs terms question" })}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            moral.hemant06@gmail.com
+          </a>
+          .
         </p>
       </section>
     </InformationPage>

@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import InformationPage from "@/components/InformationPage";
+import { createGmailComposeUrl } from "@/lib/gmail";
 
 export const metadata: Metadata = {
   title: "Data correction | FitSpecs",
   description: "Send FitSpecs a source-backed correction for laptop compatibility data.",
 };
 
-const correctionEmail =
-  "mailto:moral.hemant06@gmail.com?subject=FitSpecs%20data%20correction&body=Laptop%20model%20and%20configuration%3A%0AComponent%20and%20part%20number%3A%0ARecord%20or%20claim%20to%20correct%3A%0ASuggested%20correction%3A%0ASource%20URL%20and%20page%3A";
+const correctionEmail = createGmailComposeUrl({
+  subject: "FitSpecs data correction",
+  body: [
+    "Laptop model and configuration:",
+    "Component and part number:",
+    "Record or claim to correct:",
+    "Suggested correction:",
+    "Source URL and page:",
+  ].join("\n"),
+});
 
 export default function DataCorrectionPage() {
   return (
@@ -36,6 +45,8 @@ export default function DataCorrectionPage() {
         </p>
         <a
           href={correctionEmail}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex h-11 items-center justify-center rounded-lg bg-brand-primary px-5 text-sm font-bold text-white transition-colors hover:bg-brand-primary-hover"
         >
           Email a correction
