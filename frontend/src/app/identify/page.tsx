@@ -231,11 +231,11 @@ export default function IdentifyComponentPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a]">
-      <header className="border-b border-[#e8edf4] bg-white">
+    <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
+      <header className="border-b border-[#e8edf4] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
         <nav className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 lg:px-8">
-          <Link href="/" className="font-bold tracking-[-0.04em]">FitSpecs</Link>
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b]">
+          <Link href="/" className="font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs</Link>
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b] dark:text-[#a8b4c7]">
             <ArrowLeft size={16} /> Back to search
           </Link>
         </nav>
@@ -243,22 +243,22 @@ export default function IdentifyComponentPage() {
 
       <div className="mx-auto max-w-[1000px] px-5 py-10">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Photo-to-part identification</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Identify a component from its label</h1>
-          <p className="mt-3 text-sm leading-6 text-[#66758b]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2] dark:text-[#5aa0f7]">Photo-to-part identification</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl text-[#0b1f3a] dark:text-[#f0f4fa]">Identify a component from its label</h1>
+          <p className="mt-3 text-sm leading-6 text-[#66758b] dark:text-[#a8b4c7]">
             Live photo identification requires the hosted Python service and its OCR installation; OCR does not run in this browser. Images are processed for the request only and are not retained in FitSpecs storage. Without the hosted service, no identification result is produced.
           </p>
         </div>
 
-        <section className="mt-7 grid gap-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr]">
+        <section className="mt-7 grid gap-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr] dark:border-[#1e3a5c] dark:bg-[#112440]">
           <div>
             {!API_URL && (
-              <p className="mb-4 rounded-xl border border-[#dce8f7] bg-[#f7fbff] p-4 text-sm leading-6 text-[#66758b]">
+              <p className="mb-4 rounded-xl border border-[#dce8f7] bg-[#f7fbff] p-4 text-sm leading-6 text-[#66758b] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#a8b4c7]">
                 Live identification requires the hosted FitSpecs Python service with Tesseract configured. This demo has no bundled sample photo, so it will not show a fabricated walkthrough or result.
               </p>
             )}
-            <label htmlFor="component-photo" className="text-sm font-bold">Component photo</label>
-            <label className="mt-2 flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] p-5 text-center">
+            <label htmlFor="component-photo" className="text-sm font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Component photo</label>
+            <label className="mt-2 flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] p-5 text-center dark:border-[#1e3a5c] dark:bg-[#0b1f3a]">
               {previewUrl ? (
                 <div className="relative h-64 w-full">
                   <Image src={previewUrl} alt="Preview of the selected component" fill unoptimized className="rounded-lg object-contain" />
@@ -266,8 +266,8 @@ export default function IdentifyComponentPage() {
               ) : (
                 <>
                   <ImagePlus size={30} className="text-[#1769d2]" />
-                  <span className="mt-3 text-sm font-bold">Choose a component photo</span>
-                  <span className="mt-1 text-xs text-[#8792a4]">JPG, PNG, or WEBP · up to 5 MB</span>
+                  <span className="mt-3 text-sm font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Choose a component photo</span>
+                  <span className="mt-1 text-xs text-[#8792a4] dark:text-[#728096]">JPG, PNG, or WEBP · up to 5 MB</span>
                 </>
               )}
               <input
@@ -278,14 +278,14 @@ export default function IdentifyComponentPage() {
                 className="sr-only"
               />
             </label>
-            <label htmlFor="component-category" className="mt-5 block text-xs font-bold text-[#66758b]">
+            <label htmlFor="component-category" className="mt-5 block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Component category (optional)
-              <select id="component-category" value={category} onChange={(event) => setCategory(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a]">
+              <select id="component-category" value={category} onChange={(event) => setCategory(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]">
                 <option value="">Not sure</option>
                 {componentCategories.map((item) => <option key={item} value={item}>{item}</option>)}
               </select>
             </label>
-            <label htmlFor="additional-info" className="mt-4 block text-xs font-bold text-[#66758b]">
+            <label htmlFor="additional-info" className="mt-4 block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Extra visible details (optional)
               <textarea
                 id="additional-info"
@@ -293,7 +293,7 @@ export default function IdentifyComponentPage() {
                 maxLength={200}
                 onChange={(event) => setAdditionalInfo(event.target.value)}
                 placeholder="For example, text near the connector or a label heading"
-                className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal text-[#0b1f3a]"
+                className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]"
               />
             </label>
             <button onClick={identifyFromPhoto} disabled={!file || busy || !API_URL} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#1769d2] px-4 text-sm font-bold text-white disabled:opacity-50">
@@ -302,12 +302,12 @@ export default function IdentifyComponentPage() {
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-xl bg-[#f7f9fc] p-4">
-              <h2 className="text-sm font-bold">Review the extracted details</h2>
-              <p className="mt-1 text-xs leading-5 text-[#728096]">OCR can misread characters. Correct these fields before searching; no value is automatically verified.</p>
+            <div className="rounded-xl bg-[#f7f9fc] p-4 dark:bg-[#0b1f3a]">
+              <h2 className="text-sm font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Review the extracted details</h2>
+              <p className="mt-1 text-xs leading-5 text-[#728096] dark:text-[#8d9ab5]">OCR can misread characters. Correct these fields before searching; no value is automatically verified.</p>
             </div>
-            {ocrStatus && <p role="status" className="rounded-lg border border-[#dfe6ef] p-3 text-sm text-[#66758b]">{ocrStatus}</p>}
-            <label htmlFor="part-number-candidates" className="block text-xs font-bold text-[#66758b]">
+            {ocrStatus && <p role="status" className="rounded-lg border border-[#dfe6ef] p-3 text-sm text-[#66758b] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#a8b4c7]">{ocrStatus}</p>}
+            <label htmlFor="part-number-candidates" className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Part-number candidates (one per line)
               <textarea
                 id="part-number-candidates"
@@ -315,28 +315,28 @@ export default function IdentifyComponentPage() {
                 onChange={(event) => { setPartNumbers(event.target.value); setVisuallyConfirmed(false); }}
                 maxLength={1600}
                 placeholder="Enter text exactly as it appears on the label"
-                className="mt-1.5 min-h-24 w-full rounded-lg border border-[#dfe6ef] p-3 font-mono text-sm font-normal text-[#0b1f3a]"
+                className="mt-1.5 min-h-24 w-full rounded-lg border border-[#dfe6ef] p-3 font-mono text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]"
               />
             </label>
-            <label htmlFor="manufacturer" className="block text-xs font-bold text-[#66758b]">
+            <label htmlFor="manufacturer" className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Manufacturer
-              <input id="manufacturer" value={manufacturer} onChange={(event) => setManufacturer(event.target.value)} maxLength={100} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+              <input id="manufacturer" value={manufacturer} onChange={(event) => setManufacturer(event.target.value)} maxLength={100} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
             </label>
-            <label htmlFor="revision" className="block text-xs font-bold text-[#66758b]">
+            <label htmlFor="revision" className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Revision text
-              <input id="revision" value={revision} onChange={(event) => setRevision(event.target.value)} maxLength={160} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+              <input id="revision" value={revision} onChange={(event) => setRevision(event.target.value)} maxLength={160} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
             </label>
-            <label className="flex items-start gap-2 text-xs leading-5 text-[#66758b]">
+            <label className="flex items-start gap-2 text-xs leading-5 text-[#66758b] dark:text-[#8d9ab5]">
               <input type="checkbox" checked={visuallyConfirmed} onChange={(event) => setVisuallyConfirmed(event.target.checked)} className="mt-1" />
               I manually checked every part-number candidate above against the photo. This confirms only the catalog part-number match, not laptop compatibility.
             </label>
-            <button onClick={searchCorrectedDetails} disabled={busy || !API_URL} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50">
+            <button onClick={searchCorrectedDetails} disabled={busy || !API_URL} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50 dark:border-[#1a3254]">
               <Search size={16} /> Search corrected details
             </button>
             {ocrText && (
-              <details className="rounded-lg border border-[#edf1f5] p-3">
-                <summary className="cursor-pointer text-xs font-bold text-[#66758b]">Show text read from the image</summary>
-                <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap text-xs text-[#728096]">{ocrText}</pre>
+              <details className="rounded-lg border border-[#edf1f5] p-3 dark:border-[#1e3a5c]">
+                <summary className="cursor-pointer text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">Show text read from the image</summary>
+                <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap text-xs text-[#728096] dark:text-[#8d9ab5]">{ocrText}</pre>
               </details>
             )}
           </div>
@@ -344,46 +344,46 @@ export default function IdentifyComponentPage() {
         </section>
 
         {searched && (
-          <section className="mt-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7">
-            <h2 className="text-lg font-bold">Catalog candidates</h2>
-            <p className="mt-1 text-sm leading-6 text-[#728096]">
+          <section className="mt-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7 dark:border-[#1e3a5c] dark:bg-[#112440]">
+            <h2 className="text-lg font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Catalog candidates</h2>
+            <p className="mt-1 text-sm leading-6 text-[#728096] dark:text-[#a8b4c7]">
               A photo or matching specification does not establish compatibility. Open the cited source and check exact model and configuration before choosing a replacement.
             </p>
             {matches.length === 0 ? (
-              <p className="mt-5 rounded-xl bg-[#f7f9fc] p-5 text-sm text-[#728096]">No published catalog records matched these details. Correct the text or submit a manual search; do not infer a part number from appearance alone.</p>
+              <p className="mt-5 rounded-xl bg-[#f7f9fc] p-5 text-sm text-[#728096] dark:bg-[#0b1f3a] dark:text-[#8d9ab5]">No published catalog records matched these details. Correct the text or submit a manual search; do not infer a part number from appearance alone.</p>
             ) : (
               <div className="mt-5 space-y-4">
                 {matches.map((match) => (
-                  <article key={match.component.id} className="rounded-xl border border-[#edf1f5] p-4">
+                  <article key={match.component.id} className="rounded-xl border border-[#edf1f5] p-4 dark:border-[#1e3a5c] dark:bg-[#0f2038]">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#1769d2]">
+                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#1769d2] dark:text-[#5aa0f7]">
                           {match.identification_status === "CONFIRMED_CATALOG_PART_NUMBER" ? "Confirmed catalog part-number match" : "Possible catalog match"}
                         </p>
-                        <h3 className="mt-1 text-base font-bold">{match.component.name} · {match.component.category}</h3>
-                        <p className="mt-1 text-sm text-[#728096]">
+                        <h3 className="mt-1 text-base font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">{match.component.name} · {match.component.category}</h3>
+                        <p className="mt-1 text-sm text-[#728096] dark:text-[#8d9ab5]">
                           {match.component.manufacturer ?? "Manufacturer not documented"} · {match.component.part_numbers.map((part) => part.part_number).join(", ")}
                           {match.component.revision ? ` · Revision ${match.component.revision}` : ""}
                         </p>
                       </div>
-                      <Link href="/components/compare" className="text-xs font-bold text-[#1769d2]">
+                      <Link href="/components/compare" className="text-xs font-bold text-[#1769d2] dark:text-[#5aa0f7]">
                         Open comparison tool
                       </Link>
                     </div>
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[#66758b]">
+                    <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[#66758b] dark:text-[#a8b4c7]">
                       {match.match_basis.map((basis) => <li key={basis}>{basis}</li>)}
                     </ul>
-                    <div className="mt-4 border-t border-[#edf1f5] pt-3">
-                      <h4 className="text-xs font-bold">Supporting evidence</h4>
+                    <div className="mt-4 border-t border-[#edf1f5] pt-3 dark:border-[#1e3a5c]">
+                      <h4 className="text-xs font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Supporting evidence</h4>
                       {match.evidence.length === 0 ? (
-                        <p className="mt-2 text-xs text-[#8792a4]">No approved part-number citation was returned for this possible match.</p>
+                        <p className="mt-2 text-xs text-[#8792a4] dark:text-[#728096]">No approved part-number citation was returned for this possible match.</p>
                       ) : (
                         <ul className="mt-2 space-y-3">
                           {match.evidence.map((claim, index) => (
                             <li key={`${claim.field_name}-${claim.page_number}-${index}`} className="text-xs">
-                              <p className="font-semibold">{claim.extracted_value} · {claim.source?.publisher ?? "Source"} — {claim.source?.title ?? "Document"}{claim.page_number ? `, page ${claim.page_number}` : ""}</p>
-                              {claim.quoted_excerpt && <p className="mt-1 text-[#728096]">“{claim.quoted_excerpt}”</p>}
-                              {claim.source?.source_url && <a href={claim.source.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-[#1769d2]">Open source</a>}
+                              <p className="font-semibold text-[#0b1f3a] dark:text-[#f0f4fa]">{claim.extracted_value} · {claim.source?.publisher ?? "Source"} — {claim.source?.title ?? "Document"}{claim.page_number ? `, page ${claim.page_number}` : ""}</p>
+                              {claim.quoted_excerpt && <p className="mt-1 text-[#728096] dark:text-[#8d9ab5]">"{claim.quoted_excerpt}"</p>}
+                              {claim.source?.source_url && <a href={claim.source.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block break-all text-[#1769d2] dark:text-[#5aa0f7]">Open source</a>}
                             </li>
                           ))}
                         </ul>
@@ -393,12 +393,12 @@ export default function IdentifyComponentPage() {
                 ))}
               </div>
             )}
-            <div className="mt-5 border-t border-[#edf1f5] pt-4">
-              <button onClick={saveIdentificationHistory} disabled={historyBusy} className="h-10 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50">
+            <div className="mt-5 border-t border-[#edf1f5] pt-4 dark:border-[#1e3a5c]">
+              <button onClick={saveIdentificationHistory} disabled={historyBusy} className="h-10 rounded-lg border border-[#dfe6ef] px-4 text-sm font-bold disabled:opacity-50 dark:border-[#1a3254]">
                 {historyBusy ? "Saving…" : "Save research to workspace"}
               </button>
-              <Link href="/workspace" className="ml-3 text-xs font-bold text-[#1769d2]">Workspace</Link>
-              {historyMessage && <p role="status" className="mt-2 text-xs text-[#66758b]">{historyMessage}</p>}
+              <Link href="/workspace" className="ml-3 text-xs font-bold text-[#1769d2] dark:text-[#5aa0f7]">Workspace</Link>
+              {historyMessage && <p role="status" className="mt-2 text-xs text-[#66758b] dark:text-[#8d9ab5]">{historyMessage}</p>}
             </div>
           </section>
         )}

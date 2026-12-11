@@ -57,19 +57,19 @@ export default function WorkspaceLaptopActions({
   };
 
   return (
-    <section className="rounded-2xl border border-[#e5eaf1] bg-white p-5">
-      <h2 className="text-sm font-bold">Repair-shop workspace</h2>
+    <section className="rounded-2xl border border-[#e5eaf1] bg-white p-5 dark:border-[#1e3a5c] dark:bg-[#112440]">
+      <h2 className="text-sm font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Repair-shop workspace</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         <button onClick={saveLaptop} disabled={busy} className="h-9 rounded-lg bg-[#1769d2] px-3 text-xs font-bold text-white disabled:opacity-50">
           Save laptop
         </button>
-        <button onClick={saveReport} disabled={busy} className="h-9 rounded-lg border border-[#dfe6ef] px-3 text-xs font-bold disabled:opacity-50">
+        <button onClick={saveReport} disabled={busy} className="h-9 rounded-lg border border-[#dfe6ef] px-3 text-xs font-bold dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa] disabled:opacity-50">
           Save compatibility research
         </button>
       </div>
-      {error && <p role="alert" className="mt-3 text-xs text-[#b44b4b]">{error} <Link href="/workspace" className="font-bold underline">Open workspace</Link></p>}
-      {message && <p role="status" className="mt-3 text-xs text-[#66758b]">{message}</p>}
-      <Link href="/workspace" className="mt-3 inline-block text-xs font-bold text-[#1769d2]">Workspace dashboard</Link>
+      {error && <p role="alert" className="mt-3 text-xs text-[#b44b4b]">{error} <Link href="/workspace" className="font-bold underline text-[#1769d2] dark:text-[#5aa0f7]">Open workspace</Link></p>}
+      {message && <p role="status" className="mt-3 text-xs text-[#66758b] dark:text-[#a8b4c7]">{message}</p>}
+      <Link href="/workspace" className="mt-3 inline-block text-xs font-bold text-[#1769d2] dark:text-[#5aa0f7]">Workspace dashboard</Link>
     </section>
   );
 }

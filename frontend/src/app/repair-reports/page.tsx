@@ -202,11 +202,11 @@ export default function RepairReportsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a]">
-      <header className="border-b border-[#e8edf4] bg-white">
+    <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
+      <header className="border-b border-[#e8edf4] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
         <nav className="mx-auto flex h-16 max-w-[900px] items-center justify-between px-5">
-          <Link href="/" className="font-bold tracking-[-0.04em]">FitSpecs</Link>
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b]">
+          <Link href="/" className="font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs</Link>
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b] dark:text-[#a8b4c7]">
             <ArrowLeft size={16} /> Back to search
           </Link>
         </nav>
@@ -214,22 +214,22 @@ export default function RepairReportsPage() {
 
       <div className="mx-auto max-w-[900px] px-5 py-10">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Technician contribution</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Report a repair outcome</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#66758b]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2] dark:text-[#5aa0f7]">Technician contribution</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl text-[#0b1f3a] dark:text-[#f0f4fa]">Report a repair outcome</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#66758b] dark:text-[#a8b4c7]">
             Submit the exact laptop and part numbers, installation result, and optional photos. Every report is private while pending and enters public evidence counts only after review.
           </p>
-          <p className="mt-2 max-w-3xl text-xs leading-5 text-[#8792a4]">
+          <p className="mt-2 max-w-3xl text-xs leading-5 text-[#8792a4] dark:text-[#728096]">
             The laptop selector uses the public demo records. Save a browser-only draft here; live submission is available only when the hosted service is configured.
           </p>
         </div>
 
-        <form onSubmit={submit} className="mt-7 space-y-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7">
+        <form onSubmit={submit} className="mt-7 space-y-6 rounded-2xl border border-[#e3e8ef] bg-white p-5 sm:p-7 dark:border-[#1e3a5c] dark:bg-[#112440]">
           <section>
-            <h2 className="text-base font-bold">Laptop identification</h2>
-            <label className="mt-4 block text-xs font-bold text-[#66758b]">
+            <h2 className="text-base font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Laptop identification</h2>
+            <label className="mt-4 block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Choose a laptop from the public demo records
-              <select value={selectedLaptopId} onChange={chooseLaptop} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a]">
+              <select value={selectedLaptopId} onChange={chooseLaptop} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]">
                 <option value="">Enter model details manually</option>
                 {laptops.map((laptop) => (
                   <option key={laptop.id} value={laptop.id}>{laptop.brand} {laptop.model_name} · {laptop.machine_type ?? "type not listed"}</option>
@@ -244,61 +244,61 @@ export default function RepairReportsPage() {
                 ["machine_type", "Machine type"],
                 ["product_number", "Product number"],
               ] as const).map(([field, label]) => (
-                <label key={field} className="text-xs font-bold text-[#66758b]">
+                <label key={field} className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
                   {label}{field !== "machine_type" && field !== "product_number" ? " *" : ""}
-                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required={field === "brand" || field === "family" || field === "exact_model"} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required={field === "brand" || field === "family" || field === "exact_model"} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
                 </label>
               ))}
             </div>
           </section>
 
-          <section className="border-t border-[#edf1f5] pt-5">
-            <h2 className="text-base font-bold">Parts and installation</h2>
+          <section className="border-t border-[#edf1f5] pt-5 dark:border-[#1e3a5c]">
+            <h2 className="text-base font-bold text-[#0b1f3a] dark:text-[#f0f4fa]">Parts and installation</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {([
                 ["component_category", "Component category"],
                 ["original_part_number", "Original component part number"],
                 ["replacement_part_number", "Replacement part number"],
               ] as const).map(([field, label]) => (
-                <label key={field} className="text-xs font-bold text-[#66758b]">
+                <label key={field} className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
                   {label} *
-                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+                  <input value={form[field]} onChange={(event) => updateField(field, event.target.value)} required className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
                 </label>
               ))}
-              <label className="text-xs font-bold text-[#66758b]">
+              <label className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
                 Installation outcome *
-                <select value={form.installation_outcome} onChange={(event) => chooseOutcome(event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                <select value={form.installation_outcome} onChange={(event) => chooseOutcome(event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]">
                   {outcomes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </select>
               </label>
-              <label className="text-xs font-bold text-[#66758b]">
+              <label className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
                 Did it physically fit?
-                <select value={form.physically_fitted} onChange={(event) => updateField("physically_fitted", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                <select value={form.physically_fitted} onChange={(event) => updateField("physically_fitted", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]">
                   <option value="">Unknown / not assessed</option><option value="true">Yes</option><option value="false">No</option>
                 </select>
               </label>
-              <label className="text-xs font-bold text-[#66758b]">
+              <label className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
                 Did it function correctly?
-                <select value={form.functioned_correctly} onChange={(event) => updateField("functioned_correctly", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal">
+                <select value={form.functioned_correctly} onChange={(event) => updateField("functioned_correctly", event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#dfe6ef] bg-white px-3 text-sm font-normal dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]">
                   <option value="">Unknown / not tested</option><option value="true">Yes</option><option value="false">No</option>
                 </select>
               </label>
-              <label className="text-xs font-bold text-[#66758b] sm:col-span-2">
+              <label className="text-xs font-bold text-[#66758b] dark:text-[#8d9ab5] sm:col-span-2">
                 Modifications required
-                <textarea value={form.modifications_required} onChange={(event) => updateField("modifications_required", event.target.value)} required={form.installation_outcome === "REQUIRED_MODIFICATION"} className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal" />
+                <textarea value={form.modifications_required} onChange={(event) => updateField("modifications_required", event.target.value)} required={form.installation_outcome === "REQUIRED_MODIFICATION"} className="mt-1.5 min-h-20 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
               </label>
             </div>
           </section>
 
-          <section className="border-t border-[#edf1f5] pt-5">
-            <label className="block text-xs font-bold text-[#66758b]">
+          <section className="border-t border-[#edf1f5] pt-5 dark:border-[#1e3a5c]">
+            <label className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">
               Additional notes
-              <textarea value={form.notes} onChange={(event) => updateField("notes", event.target.value)} maxLength={10000} className="mt-1.5 min-h-24 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal" />
+              <textarea value={form.notes} onChange={(event) => updateField("notes", event.target.value)} maxLength={10000} className="mt-1.5 min-h-24 w-full rounded-lg border border-[#dfe6ef] p-3 text-sm font-normal dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
             </label>
-            <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] px-4 py-6 text-center text-sm font-bold text-[#66758b]">
-              <Upload size={20} className="mb-2 text-[#1769d2]" />
+            <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#bfcde0] bg-[#fafcff] px-4 py-6 text-center text-sm font-bold text-[#66758b] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#8d9ab5]">
+              <Upload size={20} className="mb-2 text-[#1769d2] dark:text-[#5aa0f7]" />
               Add optional installation photos (up to 3, 5 MB each)
-              <span className="mt-1 text-xs font-normal">JPG, PNG, or WEBP. Only administrators can view uploaded photos.</span>
+              <span className="mt-1 text-xs font-normal text-[#8792a4] dark:text-[#728096]">JPG, PNG, or WEBP. Only administrators can view uploaded photos.</span>
               <input
                 id="installation-photos"
                 type="file"
@@ -308,16 +308,16 @@ export default function RepairReportsPage() {
                 className="sr-only"
               />
             </label>
-            {photos.length > 0 && <p className="mt-2 text-xs text-[#728096]">{photos.map((photo) => photo.name).join(", ")}</p>}
+            {photos.length > 0 && <p className="mt-2 text-xs text-[#728096] dark:text-[#a8b4c7]">{photos.map((photo) => photo.name).join(", ")}</p>}
           </section>
 
-          <p className="rounded-xl bg-[#f7f9fc] p-4 text-xs leading-5 text-[#728096]">
+          <p className="rounded-xl bg-[#f7f9fc] p-4 text-xs leading-5 text-[#728096] dark:bg-[#0b1f3a] dark:text-[#a8b4c7]">
             Do not include names, email addresses, shop details, serial numbers, or other personal information in notes or photos. FitSpecs does not request contributor identity. Approved results are displayed only as aggregated report counts and never prove universal compatibility.
           </p>
           {error && <p role="alert" className="text-sm text-[#b44b4b]">{error}</p>}
-          {message && <p role="status" className="text-sm text-emerald-800">{message}</p>}
+          {message && <p role="status" className="text-sm text-emerald-800 dark:text-emerald-400">{message}</p>}
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={saveDraft} className="h-11 rounded-lg border border-[#dfe6ef] px-5 text-sm font-bold text-[#1769d2]">
+            <button type="button" onClick={saveDraft} className="h-11 rounded-lg border border-[#dfe6ef] px-5 text-sm font-bold text-[#1769d2] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#5aa0f7]">
               Save local draft
             </button>
             <button disabled={busy || !API_URL} className="h-11 rounded-lg bg-[#1769d2] px-5 text-sm font-bold text-white disabled:opacity-50">

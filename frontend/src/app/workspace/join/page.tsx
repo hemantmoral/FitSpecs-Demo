@@ -111,45 +111,45 @@ export default function JoinWorkspacePage() {
   };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-[#0b1f3a]">
-      <section className="w-full max-w-lg rounded-2xl border border-[#e3e8ef] bg-white p-6 shadow-[0_20px_60px_rgba(20,45,80,0.08)] sm:p-8">
-        <Link href="/workspace" className="text-sm font-bold text-[#66758b]">← Workspace sign in</Link>
-        <p className="mt-7 text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2]">Technician invitation</p>
+    <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
+      <section className="w-full max-w-lg rounded-2xl border border-[#e3e8ef] bg-white p-6 shadow-[0_20px_60px_rgba(20,45,80,0.08)] sm:p-8 dark:border-[#1e3a5c] dark:bg-[#112440] dark:shadow-[0_20px_60px_rgba(0,0,0,0.30)]">
+        <Link href="/workspace" className="text-sm font-bold text-[#66758b] dark:text-[#a8b4c7]">← Workspace sign in</Link>
+        <p className="mt-7 text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2] dark:text-[#5aa0f7]">Technician invitation</p>
         {loading ? (
-          <p role="status" className="mt-4 text-sm text-[#728096]">Verifying invitation…</p>
+          <p role="status" className="mt-4 text-sm text-[#728096] dark:text-[#8d9ab5]">Verifying invitation…</p>
         ) : invitation ? (
           <>
-            <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em]">Join {invitation.shop_name}</h1>
-            <p className="mt-2 text-sm leading-6 text-[#728096]">This single-use invitation is for <strong>{invitation.email}</strong>. It expires {new Date(typeof invitation.expires_at === "number" ? invitation.expires_at * 1000 : invitation.expires_at).toLocaleString()}.</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">Join {invitation.shop_name}</h1>
+            <p className="mt-2 text-sm leading-6 text-[#728096] dark:text-[#a8b4c7]">This single-use invitation is for <strong>{invitation.email}</strong>. It expires {new Date(typeof invitation.expires_at === "number" ? invitation.expires_at * 1000 : invitation.expires_at).toLocaleString()}.</p>
             {supabaseBrowserClient && (
-              <div className="mt-5 grid grid-cols-2 rounded-lg bg-[#f4f7fb] p-1 text-sm font-bold">
-                <button type="button" onClick={() => { setMode("register"); setError(""); setMessage(""); }} className={`h-9 rounded-md ${mode === "register" ? "bg-white shadow-sm" : "text-[#728096]"}`}>Create account</button>
-                <button type="button" onClick={() => { setMode("login"); setError(""); setMessage(""); }} className={`h-9 rounded-md ${mode === "login" ? "bg-white shadow-sm" : "text-[#728096]"}`}>Sign in</button>
+              <div className="mt-5 grid grid-cols-2 rounded-lg bg-[#f4f7fb] p-1 text-sm font-bold dark:bg-[#0f2038]">
+                <button type="button" onClick={() => { setMode("register"); setError(""); setMessage(""); }} className={`h-9 rounded-md ${mode === "register" ? "bg-white shadow-sm text-[#0b1f3a]" : "text-[#728096] dark:text-[#8d9ab5]"}`}>Create account</button>
+                <button type="button" onClick={() => { setMode("login"); setError(""); setMessage(""); }} className={`h-9 rounded-md ${mode === "login" ? "bg-white shadow-sm text-[#0b1f3a]" : "text-[#728096] dark:text-[#8d9ab5]"}`}>Sign in</button>
               </div>
             )}
             <form onSubmit={submit} className="mt-5 space-y-4">
-              <label className="block text-xs font-bold text-[#66758b]">Invited email
-                <input type="email" required readOnly value={email} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-[#f7f9fc] px-3 text-sm font-normal text-[#66758b]" />
+              <label className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">Invited email
+                <input type="email" required readOnly value={email} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] bg-[#f7f9fc] px-3 text-sm font-normal text-[#66758b] dark:border-[#1a3254] dark:bg-[#0b1f3a] dark:text-[#8d9ab5]" />
               </label>
-              <label className="block text-xs font-bold text-[#66758b]">Your name
-                <input required maxLength={100} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+              <label className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">Your name
+                <input required maxLength={100} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
               </label>
-              <label className="block text-xs font-bold text-[#66758b]">Password {mode === "register" && <span className="font-normal">(at least 12 characters)</span>}
-                <input type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={mode === "register" || !supabaseBrowserClient ? 12 : 1} maxLength={128} required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a]" />
+              <label className="block text-xs font-bold text-[#66758b] dark:text-[#8d9ab5]">Password {mode === "register" && <span className="font-normal">(at least 12 characters)</span>}
+                <input type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={mode === "register" || !supabaseBrowserClient ? 12 : 1} maxLength={128} required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-[#dfe6ef] px-3 text-sm font-normal text-[#0b1f3a] dark:border-[#1a3254] dark:bg-[#0f2038] dark:text-[#f0f4fa]" />
               </label>
               {error && <p role="alert" className="text-sm text-[#b44b4b]">{error}</p>}
-              {message && <p role="status" className="text-sm text-[#66758b]">{message}</p>}
+              {message && <p role="status" className="text-sm text-[#66758b] dark:text-[#a8b4c7]">{message}</p>}
               <button disabled={busy} className="h-11 w-full rounded-lg bg-[#1769d2] text-sm font-bold text-white disabled:opacity-50">
                 {busy ? "Joining…" : mode === "login" ? "Sign in and join shop" : "Create account and join"}
               </button>
             </form>
-            <p className="mt-4 text-xs leading-5 text-[#8792a4]">Only the invited email can accept this link. The token is single-use and expires after seven days.</p>
+            <p className="mt-4 text-xs leading-5 text-[#8792a4] dark:text-[#728096]">Only the invited email can accept this link. The token is single-use and expires after seven days.</p>
           </>
         ) : (
           <>
-            <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em]">Invitation unavailable</h1>
+            <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">Invitation unavailable</h1>
             <p role="alert" className="mt-3 text-sm leading-6 text-[#b44b4b]">{error || "This invitation link is invalid, expired or has already been used."}</p>
-            <p className="mt-3 text-sm text-[#728096]">Ask the repair-shop owner to issue a fresh invitation.</p>
+            <p className="mt-3 text-sm text-[#728096] dark:text-[#a8b4c7]">Ask the repair-shop owner to issue a fresh invitation.</p>
           </>
         )}
       </section>
