@@ -22,6 +22,10 @@ The Folder Float component in `src/components/FolderFloat.tsx` is based on
 the React Bits TypeScript/Tailwind implementation:
 https://reactbits.dev/c/micro/folder-float
 
+The Pixel Snow component in `src/components/PixelSnow.tsx` is based on the
+React Bits TypeScript/Tailwind implementation:
+https://reactbits.dev/backgrounds/pixel-snow
+
 Copyright (c) 2026 David Haz
 
 MIT + Commons Clause License Condition v1.0

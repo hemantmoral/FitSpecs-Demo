@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme";
 import TargetCursor from "@/components/TargetCursor";
+import PixelSnowBackground from "@/components/PixelSnowBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           {children}
+          <PixelSnowBackground />
           <TargetCursor
             targetSelector="a, button, input, select, textarea, [role='button'], [data-cursor-target]"
             cursorColor="var(--color-brand-primary)"
