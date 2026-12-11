@@ -1,6 +1,7 @@
 import WorkspaceLaptopActions from "@/components/WorkspaceLaptopActions";
 import Link from "next/link";
 import { sampleLaptopRecords } from "@/lib/sample-laptops";
+import { PageHeader } from "@/components/PageHeader";
 
 export function generateStaticParams() {
   return sampleLaptopRecords.map(({ laptop }) => ({ id: String(laptop.id) }));
@@ -24,13 +25,7 @@ export default async function LaptopPage({ params }: {
   const laptop = data.laptop;
   return (
     <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
-      <header className="border-b border-[#e8edf4] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
-        <nav className="mx-auto flex h-20 max-w-[1180px] items-center justify-between px-5 lg:px-8">
-          <Link href="/" className="text-xl font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs</Link>
-          <Link href="/#search" className="text-sm font-bold text-[#1769d2] dark:text-[#5aa0f7]">Search another laptop</Link>
-        </nav>
-      </header>
-
+      <PageHeader backHref="/#search" backLabel="Search another laptop" />
       <div className="mx-auto max-w-[1180px] px-5 py-12 lg:px-8">
         <div className="mb-8">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2] dark:text-[#5aa0f7]">{laptop.brand} / {laptop.family_name}</p>

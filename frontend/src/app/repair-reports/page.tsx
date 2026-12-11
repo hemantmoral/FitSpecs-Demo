@@ -1,10 +1,11 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import { ArrowLeft, Upload } from "lucide-react";
+import { ArrowLeft, Moon, Sun, Upload } from "lucide-react";
 import Link from "next/link";
 import { getWorkspaceToken, workspaceFetch } from "@/lib/workspace";
 import { sampleLaptopRecords } from "@/lib/sample-laptops";
+import { useTheme } from "@/lib/theme";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 const DRAFT_KEY = "fitspecs-repair-report-draft";
@@ -201,14 +202,26 @@ export default function RepairReportsPage() {
     }
   };
 
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <main className="min-h-screen bg-[#f7f9fc] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
       <header className="border-b border-[#e8edf4] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
         <nav className="mx-auto flex h-16 max-w-[900px] items-center justify-between px-5">
           <Link href="/" className="font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs</Link>
-          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b] dark:text-[#a8b4c7]">
-            <ArrowLeft size={16} /> Back to search
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-[#66758b] dark:text-[#a8b4c7]">
+              <ArrowLeft size={16} /> Back to search
+            </Link>
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:hover:bg-[#1a3254] transition-colors"
+              title={theme === "light" ? "Dark mode" : "Light mode"}
+            >
+              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+          </div>
         </nav>
       </header>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowRight, LogOut, Save, Trash2 } from "lucide-react";
+import { ArrowRight, LogOut, Moon, Save, Sun, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { supabaseBrowserClient } from "@/lib/supabase";
 import {
@@ -12,6 +12,7 @@ import {
   workspaceFetch,
 } from "@/lib/workspace";
 import { sampleLaptopRecords } from "@/lib/sample-laptops";
+import { useTheme } from "@/lib/theme";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 const demoLaptop = sampleLaptopRecords[0].laptop;
@@ -392,13 +393,25 @@ export default function WorkspacePage() {
     }
   };
 
+  const { theme, toggleTheme } = useTheme();
+
   if (demoMode) {
     return (
       <main className="min-h-screen bg-[#f3f6fa] text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
         <header className="border-b border-[#e3e8ef] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
           <nav className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 lg:px-8">
             <Link href="/" className="text-lg font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs <span className="font-normal text-[#8792a4] dark:text-[#728096]">Workspace demo</span></Link>
-            <span className="rounded-full bg-[#edf4fc] px-3 py-1 text-xs font-bold text-[#174c88] dark:bg-[#142a4a] dark:text-[#5aa0f7]">Sample data</span>
+            <div className="flex items-center gap-4">
+              <span className="rounded-full bg-[#edf4fc] px-3 py-1 text-xs font-bold text-[#174c88] dark:bg-[#142a4a] dark:text-[#5aa0f7]">Sample data</span>
+              <button
+                onClick={toggleTheme}
+                aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:hover:bg-[#1a3254] transition-colors"
+                title={theme === "light" ? "Dark mode" : "Light mode"}
+              >
+                {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              </button>
+            </div>
           </nav>
         </header>
         <div className="mx-auto max-w-[1180px] px-5 py-9 lg:px-8">
@@ -516,7 +529,17 @@ export default function WorkspacePage() {
       <header className="border-b border-[#e3e8ef] bg-white dark:border-[#1e3a5c] dark:bg-[#112440]">
         <nav className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 lg:px-8">
           <Link href="/" className="text-lg font-bold tracking-[-0.04em] text-[#0b1f3a] dark:text-[#f0f4fa]">FitSpecs <span className="font-normal text-[#8792a4] dark:text-[#728096]">Workspace</span></Link>
-          <button onClick={signOut} disabled={busy} className="flex items-center gap-2 text-sm font-bold text-[#66758b] dark:text-[#a8b4c7]"><LogOut size={16} /> Sign out</button>
+          <div className="flex items-center gap-4">
+            <button onClick={signOut} disabled={busy} className="flex items-center gap-2 text-sm font-bold text-[#66758b] dark:text-[#a8b4c7]"><LogOut size={16} /> Sign out</button>
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:hover:bg-[#1a3254] transition-colors"
+              title={theme === "light" ? "Dark mode" : "Light mode"}
+            >
+              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+          </div>
         </nav>
       </header>
 

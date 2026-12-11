@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { readApiError, setWorkspaceToken } from "@/lib/workspace";
 import { supabaseBrowserClient } from "@/lib/supabase";
+import { useTheme } from "@/lib/theme";
+import { Moon, Sun } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
@@ -110,8 +112,22 @@ export default function JoinWorkspacePage() {
     }
   };
 
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <main className="grid min-h-screen place-items-center bg-[#f7f9fc] px-5 text-[#0b1f3a] dark:bg-[#0b1f3a] dark:text-[#f0f4fa]">
+      <header className="absolute top-5 left-5 right-5 z-10">
+        <nav className="mx-auto flex max-w-lg justify-end">
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:hover:bg-[#1a3254] transition-colors"
+            title={theme === "light" ? "Dark mode" : "Light mode"}
+          >
+            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+        </nav>
+      </header>
       <section className="w-full max-w-lg rounded-2xl border border-[#e3e8ef] bg-white p-6 shadow-[0_20px_60px_rgba(20,45,80,0.08)] sm:p-8 dark:border-[#1e3a5c] dark:bg-[#112440] dark:shadow-[0_20px_60px_rgba(0,0,0,0.30)]">
         <Link href="/workspace" className="text-sm font-bold text-[#66758b] dark:text-[#a8b4c7]">← Workspace sign in</Link>
         <p className="mt-7 text-xs font-bold uppercase tracking-[0.14em] text-[#1769d2] dark:text-[#5aa0f7]">Technician invitation</p>
