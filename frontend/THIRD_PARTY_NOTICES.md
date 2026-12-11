@@ -14,6 +14,10 @@ The Electric Logo component in `src/components/ElectricLogo.tsx` is based on
 the React Bits TypeScript/Tailwind implementation:
 https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Animations/ElectricLogo
 
+The Branched Menu component in `src/components/BranchedMenu.tsx` is based on
+the React Bits TypeScript/Tailwind implementation:
+https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Micro/BranchedMenu
+
 Copyright (c) 2026 David Haz
 
 MIT + Commons Clause License Condition v1.0
