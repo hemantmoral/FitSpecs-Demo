@@ -159,3 +159,27 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-muted);
 }
+
+/* Select dropdown option styles for dark mode */
+select option {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.dark select option {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+/* Ensure select elements use CSS variables */
+select {
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-input);
+}
+
+.dark select {
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-input);
+}

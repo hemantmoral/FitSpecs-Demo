@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-      className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white text-[#66758b] hover:bg-[#f7f9fc] dark:border-[#2a4a6e] dark:bg-[#112440] dark:text-[#a8b4c7] dark:hover:bg-[#1a3254] transition-colors"
+      className="grid h-10 w-10 place-items-center rounded-lg border border-[#dfe6ef] bg-white text-[#66758b] hover:bg-[#f7f9fc] dark:border-[#3a5a7e] dark:bg-[#1a3254] dark:text-[#e8edf4] dark:hover:bg-[#224066] transition-colors"
       title={theme === "light" ? "Dark mode" : "Light mode"}
     >
       {theme === "light" ? (
