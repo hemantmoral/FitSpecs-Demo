@@ -10,6 +10,10 @@ The Specular Button component in `src/components/SpecularButton.tsx` is based
 on the React Bits TypeScript/Tailwind implementation:
 https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Components/SpecularButton
 
+The Electric Logo component in `src/components/ElectricLogo.tsx` is based on
+the React Bits TypeScript/Tailwind implementation:
+https://github.com/DavidHDev/react-bits/tree/main/src/ts-tailwind/Animations/ElectricLogo
+
 Copyright (c) 2026 David Haz
 
 MIT + Commons Clause License Condition v1.0
