@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../../components";
 @source "../../lib";
 @source "./page.tsx";
@@ -142,7 +144,7 @@
   --color-border-input: #2a4a6e;
   --color-border-focus: #5aa0f7;
   --color-border-error: #4a2a2a;
-  --color-border-success: #1a3a5c.
+  --color-border-success: #1a3a5c;
 
   --color-brand-primary: #5aa0f7;
   --color-brand-primary-hover: #7ab8f8;
@@ -153,18 +155,18 @@
   --color-status-unknown-bg: #1a3254;
   --color-status-success: #34d399;
   --color-status-warning: #fbbf24;
-  --color-status-error: #f87171.
-  --color-status-error-bg: #4a2a2a.
+  --color-status-error: #f87171;
+  --color-status-error-bg: #4a2a2a;
 
   --color-shadow-sm: rgba(0, 0, 0, 0.20);
   --color-shadow-md: rgba(0, 0, 0, 0.30);
   --color-shadow-lg: rgba(0, 0, 0, 0.40);
-  --color-shadow-xl: rgba(0, 0, 0, 0.25).
+  --color-shadow-xl: rgba(0, 0, 0, 0.25);
 
-  --color-overlay: rgba(0, 0, 0, 0.85).
+  --color-overlay: rgba(0, 0, 0, 0.85);
 
   /* Hero grid */
-  --hero-grid-color: rgba(90, 160, 247, 0.08).
+  --hero-grid-color: rgba(90, 160, 247, 0.08);
 }
 
 .light {
@@ -172,50 +174,50 @@
   --color-bg-primary: #f7f9fc;
   --color-bg-secondary: #ffffff;
   --color-bg-tertiary: #fbfcfe;
-  --color-bg-hover: #f0f3f7.
-  --color-bg-input: #ffffff.
-  --color-bg-code: #f7f9fc.
-  --color-bg-badge: #eef1f5.
-  --color-bg-badge-dark: #edf4fc.
-  --color-bg-card-hover: #f7faff.
-  --color-bg-focus: #f7fbff.
+  --color-bg-hover: #f0f3f7;
+  --color-bg-input: #ffffff;
+  --color-bg-code: #f7f9fc;
+  --color-bg-badge: #eef1f5;
+  --color-bg-badge-dark: #edf4fc;
+  --color-bg-card-hover: #f7faff;
+  --color-bg-focus: #f7fbff;
 
-  --color-text-primary: #0b1f3a.
-  --color-text-secondary: #66758b.
-  --color-text-tertiary: #728096.
-  --color-text-muted: #8792a4.
-  --color-text-inverse: #ffffff.
-  --color-text-link: #1769d2.
+  --color-text-primary: #0b1f3a;
+  --color-text-secondary: #66758b;
+  --color-text-tertiary: #728096;
+  --color-text-muted: #8792a4;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #1769d2;
 
-  --color-border-primary: #e8edf4.
-  --color-border-secondary: #edf1f5.
-  --color-border-tertiary: #e5eaf1.
-  --color-border-input: #dfe6ef.
-  --color-border-focus: #1769d2.
-  --color-border-error: #f1dada.
-  --color-border-success: #d9e7f8.
+  --color-border-primary: #e8edf4;
+  --color-border-secondary: #edf1f5;
+  --color-border-tertiary: #e5eaf1;
+  --color-border-input: #dfe6ef;
+  --color-border-focus: #1769d2;
+  --color-border-error: #f1dada;
+  --color-border-success: #d9e7f8;
 
-  --color-brand-primary: #1769d2.
-  --color-brand-primary-hover: #115bb9.
-  --color-brand-light: #edf4fc.
-  --color-brand-text: #174c88.
+  --color-brand-primary: #1769d2;
+  --color-brand-primary-hover: #115bb9;
+  --color-brand-light: #edf4fc;
+  --color-brand-text: #174c88;
 
-  --color-status-unknown: #68758a.
-  --color-status-unknown-bg: #eef1f5.
-  --color-status-success: #059669.
-  --color-status-warning: #d97706.
-  --color-status-error: #ad4f4f.
-  --color-status-error-bg: #f1dada.
+  --color-status-unknown: #68758a;
+  --color-status-unknown-bg: #eef1f5;
+  --color-status-success: #059669;
+  --color-status-warning: #d97706;
+  --color-status-error: #ad4f4f;
+  --color-status-error-bg: #f1dada;
 
-  --color-shadow-sm: rgba(20, 45, 80, 0.03).
-  --color-shadow-md: rgba(20, 45, 80, 0.07).
-  --color-shadow-lg: rgba(25, 55, 95, 0.10).
-  --color-shadow-xl: rgba(20, 45, 80, 0.08).
+  --color-shadow-sm: rgba(20, 45, 80, 0.03);
+  --color-shadow-md: rgba(20, 45, 80, 0.07);
+  --color-shadow-lg: rgba(25, 55, 95, 0.10);
+  --color-shadow-xl: rgba(20, 45, 80, 0.08);
 
-  --color-overlay: rgba(11, 31, 58, 0.80).
+  --color-overlay: rgba(11, 31, 58, 0.80);
 
   /* Hero grid */
-  --hero-grid-color: rgba(23, 105, 210, 0.045).
+  --hero-grid-color: rgba(23, 105, 210, 0.045);
 }
 
 body {
