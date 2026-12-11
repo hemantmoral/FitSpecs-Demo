@@ -4,6 +4,7 @@
 
 @source "../../components";
 @source "../../lib";
+@source "../components";
 @source "./page.tsx";
 @source "./layout.tsx";
 @source "./laptops/[id]/page.tsx";

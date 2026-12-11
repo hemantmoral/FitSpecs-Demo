@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme";
+import TargetCursor from "@/components/TargetCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <TargetCursor
+            targetSelector="a, button, input, select, textarea, [role='button'], [data-cursor-target]"
+            cursorColor="var(--color-brand-primary)"
+            cursorColorOnTarget="var(--color-brand-primary-hover)"
+            blendMode="normal"
+            showLabel={false}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );
